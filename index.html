@@ -1,0 +1,621 @@
+
+
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seninle Başlayan Hikâye</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+font-family:Georgia,serif;
+
+color:#79445c;
+
+background:#fff5f8;
+
+overflow-x:hidden;
+
+}
+
+.hero{
+
+min-height:700px;
+
+min-height:100vh;
+
+background:linear-gradient(140deg,#ffe8f0,#f4bdd2,#fff4f8);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+flex-direction:column;
+
+text-align:center;
+
+padding:25px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.hero h1{
+
+font-size:clamp(35px,7vw,65px);
+
+color:#b34e78;
+
+margin:25px 0;
+
+}
+
+.hero p{font-size:19px;line-height:1.9;max-width:550px}
+
+.heart{
+
+font-size:55px;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{50%{transform:scale(1.2)}}
+
+button{
+
+border:none;
+
+border-radius:40px;
+
+background:#c85d88;
+
+color:white;
+
+padding:16px 32px;
+
+font-size:16px;
+
+cursor:pointer;
+
+margin-top:30px;
+
+transition:.3s;
+
+}
+
+button:hover{background:#a8426d;transform:scale(1.06)}
+
+section{padding:75px 20px;text-align:center}
+
+h2{color:#b34e78;font-size:clamp(27px,5vw,36px);margin-bottom:25px}
+
+.desc{max-width:650px;margin:auto;line-height:1.9;font-size:17px}
+
+.card{
+
+max-width:680px;
+
+margin:25px auto;
+
+background:white;
+
+padding:32px;
+
+border-radius:23px;
+
+line-height:2;
+
+font-size:17px;
+
+box-shadow:0 8px 30px #b34e7818;
+
+border:1px solid #f5d2df;
+
+}
+
+.timeline{
+
+max-width:650px;
+
+margin:35px auto;
+
+border-left:3px solid #e9abc2;
+
+}
+
+.event{
+
+background:white;
+
+margin:25px 0 25px 22px;
+
+padding:25px;
+
+text-align:left;
+
+border-radius:18px;
+
+position:relative;
+
+line-height:1.8;
+
+box-shadow:0 5px 20px #b34e7815;
+
+}
+
+.event:before{
+
+content:"♥";
+
+position:absolute;
+
+left:-37px;
+
+top:20px;
+
+color:#c85d88;
+
+font-size:22px;
+
+}
+
+.date{color:#c85d88;font-size:13px;letter-spacing:2px}
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+gap:18px;
+
+max-width:850px;
+
+margin:35px auto;
+
+}
+
+.photo{
+
+background:white;
+
+padding:12px;
+
+border-radius:18px;
+
+box-shadow:0 5px 20px #b34e7818;
+
+}
+
+.photo img{
+
+width:100%;
+
+height:230px;
+
+object-fit:cover;
+
+border-radius:13px;
+
+}
+
+.photo p{padding:13px 5px}
+
+.dreams{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:18px;
+
+max-width:850px;
+
+margin:35px auto;
+
+}
+
+.dream{
+
+background:white;
+
+padding:27px 17px;
+
+border-radius:20px;
+
+line-height:1.8;
+
+box-shadow:0 5px 20px #b34e7815;
+
+}
+
+.dream span{font-size:36px}
+
+.letter{
+
+max-width:650px;
+
+margin:30px auto;
+
+padding:35px;
+
+background:white;
+
+border:2px dashed #e7a5bd;
+
+border-radius:22px;
+
+line-height:2;
+
+font-size:17px;
+
+}
+
+.final{
+
+background:linear-gradient(145deg,#f5bfd3,#ffeaf1);
+
+padding:100px 20px;
+
+}
+
+.final h2{font-size:clamp(30px,6vw,48px);line-height:1.5}
+
+.hidden{display:none}
+
+footer{text-align:center;padding:25px;color:#bd6487}
+
+.floating{
+
+position:fixed;
+
+bottom:-30px;
+
+pointer-events:none;
+
+z-index:99;
+
+animation:float 8s linear forwards;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);opacity:0}
+
+15%{opacity:.8}
+
+100%{transform:translateY(-110vh);opacity:0}
+
+}
+
+@media(max-width:500px){
+
+section{padding:60px 15px}
+
+.card{padding:23px 18px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- AÇILIŞ -->
+
+<div class="hero">
+
+<div class="heart">💗</div>
+
+<h1>Seninle Başlayan Hikâye</h1>
+
+<p>
+
+Bazı tesadüfler, insanın hayatındaki en güzel başlangıçtır.
+
+<br><br>
+
+Ve benim en güzel tesadüfüm sen oldun...
+
+</p>
+
+<button onclick="startStory()">Hikâyemizi keşfet 💌</button>
+
+<p style="font-size:14px;margin-top:35px">
+
+Sana, kalbimin en güzel yerine... ♡
+
+</p>
+
+</div>
+
+<div id="story" class="hidden">
+
+<!-- BAŞLANGIÇ -->
+
+<section>
+
+<div class="heart">🌷</div>
+
+<h2>Her Şey Nasıl Başladı?</h2>
+
+<div class="card">
+
+Bazen hayatımıza biri girer ve hiçbir şey eskisi gibi olmaz.
+
+<br><br>
+
+Nereden bilebilirdim ki, sıradan bir gün
+
+hayatımın en güzel hikâyesine dönüşecek?
+
+<br><br>
+
+Seninle başlayan bu hikâyenin her satırında
+
+biraz heyecan, biraz mutluluk ve kocaman bir sevgi var.
+
+<br><br>
+
+İyi ki yollarımız kesişmiş sevgilim. ❤️
+
+</div>
+
+</section>
+
+<!-- HİKÂYEMİZ -->
+
+<section style="background:#fff0f5">
+
+<div class="heart">🥹</div>
+
+<h2>Bizim Hikâyemiz</h2>
+
+<p class="desc">Her güzel hikâyenin unutulmaz başlangıçları vardır. Bizim hikâyemizin de...</p>
+
+<div class="timeline">
+
+<div class="event">
+
+<div class="date">İLK SAYFA 🌸</div>
+
+<h3>İlk Tanışmamız</h3>
+
+Belki sıradan bir gündü ama sonradan
+
+hayatımın en güzel başlangıçlarından biri oldu.
+
+</div>
+
+<div class="event">
+
+<div class="date">GÜZEL ANILAR 💕</div>
+
+<h3>Birbirimizi Tanıdığımız Günler</h3>
+
+Uzayan sohbetler, küçük gülüşler,
+
+birbirimizi daha yakından tanıdığımız o güzel zamanlar...
+
+</div>
+
+<div class="event">
+
+<div class="date">BUGÜN ❤️</div>
+
+<h3>İyi Ki Biz</h3>
+
+Bugün geriye dönüp baktığımda,
+
+hayatımda olduğun için ne kadar şanslı
+
+olduğumu bir kez daha anlıyorum.
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOTOĞRAFLAR -->
+
+<section>
+
+<div class="heart">📸</div>
+
+<h2>Biriktirdiğimiz Anılar</h2>
+
+<p class="desc">Bazı fotoğraflar sadece bir anı değil, tekrar yaşamak istediğin bir duygudur.</p>
+
+<div class="gallery">
+
+<div class="photo">
+
+<img src="https://placehold.co/500x500/f9d5e2/b34e78?text=Bizim+Animiz" alt="Anımız 1">
+
+<p>Gülüşüne sakladığım güzellikler 💗</p>
+
+</div>
+
+<div class="photo">
+
+<img src="https://placehold.co/500x500/f9d5e2/b34e78?text=Guzel+Gunler" alt="Anımız 2">
+
+<p>Biriktirdiğimiz güzel anılar 🌸</p>
+
+</div>
+
+<div class="photo">
+
+<img src="https://placehold.co/500x500/f9d5e2/b34e78?text=Sen+ve+Ben" alt="Anımız 3">
+
+<p>İyi ki bu hikâyedeyiz ❤️</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HAYALLER -->
+
+<section style="background:#fff0f5">
+
+<div class="heart">🌙</div>
+
+<h2>Birlikte Kurduğumuz Hayaller</h2>
+
+<p class="desc">Henüz yaşamadığımız ama bir gün hatırladığımızda gülümseyeceğimiz nice güzel günler var.</p>
+
+<div class="dreams">
+
+<div class="dream"><span>🌅</span><h3>Gün Batımları</h3>Birlikte izleyeceğimiz nice gün batımları.</div>
+
+<div class="dream"><span>✈️</span><h3>Yeni Yerler</h3>El ele keşfedeceğimiz şehirler ve sokaklar.</div>
+
+<div class="dream"><span>🏡</span><h3>Ortak Hayaller</h3>Birlikte kuracağımız güzel bir gelecek.</div>
+
+<div class="dream"><span>♾️</span><h3>Nice Yıllara</h3>Her yeni yılda yine birbirimizi seçmek.</div>
+
+</div>
+
+</section>
+
+<!-- MEKTUP -->
+
+<section>
+
+<div class="heart">💌</div>
+
+<h2>Sana Küçük Bir Mektup</h2>
+
+<div class="letter">
+
+Sevgilim...
+
+<br><br>
+
+Belki sana her zaman anlatamıyorum ama
+
+hayatımda olman benim için çok kıymetli.
+
+<br><br>
+
+Bazen mesafeler giriyor aramıza,
+
+bazen özlemek zor geliyor.
+
+Ama ne olursa olsun, seninle kurduğum
+
+hayallerden vazgeçmek istemiyorum.
+
+<br><br>
+
+Ben seninle sadece güzel günleri değil,
+
+hayatın bütün mevsimlerini yaşamak istiyorum.
+
+<br><br>
+
+İyi ki sen, iyi ki biz...
+
+<br><br>
+
+<strong>Seni çok seviyorum. ❤️</strong>
+
+</div>
+
+</section>
+
+<!-- FİNAL -->
+
+<section class="final">
+
+<div class="heart">💞</div>
+
+<h2>Hikâyemizin henüz en güzel sayfalarını yaşamadık.</h2>
+
+<p class="desc" style="margin-top:25px">
+
+Çünkü seninle yaşayacağımız daha çok güzel gün,
+
+kuracağımız daha çok hayal ve yazacağımız
+
+daha çok hikâye var.
+
+<br><br>
+
+Takvimler değişsin, mevsimler geçsin...
+
+Ben her yeni sayfada yine seni görmek istiyorum.
+
+<br><br>
+
+<strong>Sonsuza kadar biz... ♾️</strong>
+
+</p>
+
+<div class="heart" style="margin-top:30px">❤️</div>
+
+</section>
+
+</div>
+
+<footer>Bir kalpten diğerine... 💗</footer>
+
+<script>
+
+function startStory(){
+
+const story=document.getElementById("story");
+
+story.classList.remove("hidden");
+
+story.scrollIntoView({behavior:"smooth"});
+
+}
+
+function createHeart(){
+
+const h=document.createElement("div");
+
+h.className="floating";
+
+h.textContent=["💗","💕","🌸","✨","❤️"][Math.floor(Math.random()*5)];
+
+h.style.left=Math.random()*95+"vw";
+
+h.style.fontSize=(15+Math.random()*18)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),8000);
+
+}
+
+setInterval(createHeart,1400);
+
+</script>
+
+</body>
+
+</html>
