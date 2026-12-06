@@ -1,2 +1,2 @@
-# Minik-Patron-ve-Koruması-
+# Minik-Patron-ve-Koruması -
 Sonsuz bir aşk hikayemiz
