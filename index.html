@@ -5,15 +5,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seninle Başlayan Hikâye</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
 font-family:Georgia,serif;
 color:#59404a;
 background:linear-gradient(135deg,#fff5f7,#fce5ed,#fff8f9);
 overflow-x:hidden;
 }
+
+body.intro-active{overflow:hidden}
+
+/* GİRİŞ ANİMASYONU */
+
+#intro{
+position:fixed;
+inset:0;
+z-index:99999;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:1;
+transition:opacity 1.4s ease;
+}
+
+#matrixCanvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+}
+
+#introText{
+position:absolute;
+z-index:2;
+color:#F4C2D7;
+font-family:Georgia,serif;
+font-size:clamp(36px,9vw,58px);
+font-weight:normal;
+letter-spacing:5px;
+text-align:center;
+opacity:0;
+filter:blur(8px);
+transform:translateY(8px);
+transition:
+opacity 1s ease,
+filter 1s ease,
+transform 1s ease;
+text-shadow:
+0 0 8px rgba(244,194,215,.7),
+0 0 22px rgba(244,194,215,.3);
+}
+
+#introText.show{
+opacity:1;
+filter:blur(0);
+transform:translateY(0);
+}
+
+#finalHeart{
+position:absolute;
+z-index:3;
+font-size:32px;
+color:#F4C2D7;
+opacity:0;
+text-shadow:
+0 0 8px #F4C2D7,
+0 0 20px rgba(244,194,215,.7);
+transition:opacity 1s ease;
+}
+
+#finalHeart.show{opacity:1}
+
+/* ANA SİTE */
+
 .hero{
 min-height:100vh;
 display:flex;
@@ -24,12 +93,19 @@ text-align:center;
 padding:25px;
 background:linear-gradient(135deg,#fce5ed,#fff8fa);
 }
+
 .hero h1{
 font-size:clamp(36px,8vw,58px);
 color:#a95778;
 margin-bottom:22px;
 }
-.hero p{max-width:650px;line-height:1.9;font-size:18px}
+
+.hero p{
+max-width:650px;
+line-height:1.9;
+font-size:18px;
+}
+
 .hero button{
 margin-top:30px;
 padding:15px 28px;
@@ -40,9 +116,15 @@ color:white;
 font:16px Georgia,serif;
 cursor:pointer;
 }
-.hero .small{margin-top:45px;font-style:italic;color:#a76d83}
 
-/* Müzik butonu */
+.hero .small{
+margin-top:45px;
+font-style:italic;
+color:#a76d83;
+}
+
+/* MÜZİK BUTONU */
+
 .music-button{
 margin-top:15px;
 padding:14px 25px;
@@ -53,11 +135,22 @@ color:#a95778;
 font:16px Georgia,serif;
 cursor:pointer;
 }
+
 .music-button:active{transform:scale(.97)}
 
 #story{display:none}
-section{padding:65px 20px;text-align:center}
-h2{color:#a95778;font-size:30px;margin-bottom:28px}
+
+section{
+padding:65px 20px;
+text-align:center;
+}
+
+h2{
+color:#a95778;
+font-size:30px;
+margin-bottom:28px;
+}
+
 .card{
 max-width:750px;
 margin:20px auto;
@@ -67,7 +160,12 @@ background:rgba(255,255,255,.78);
 box-shadow:0 5px 25px rgba(160,90,120,.09);
 line-height:1.9;
 }
-.timeline{max-width:700px;margin:auto}
+
+.timeline{
+max-width:700px;
+margin:auto;
+}
+
 .timeline-item{
 background:rgba(255,255,255,.8);
 padding:25px;
@@ -75,7 +173,12 @@ margin:20px 0;
 border-radius:20px;
 line-height:1.8;
 }
-.timeline-item h3{color:#b36d89;margin-bottom:10px}
+
+.timeline-item h3{
+color:#b36d89;
+margin-bottom:10px;
+}
+
 .gallery{
 max-width:950px;
 margin:auto;
@@ -83,19 +186,27 @@ display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:25px;
 }
+
 .photo-card{
 background:white;
 padding:12px;
 border-radius:18px;
 box-shadow:0 5px 20px rgba(160,90,120,.12);
 }
+
 .photo-card img{
 width:100%;
 height:350px;
 object-fit:cover;
 border-radius:12px;
 }
-.photo-card p{padding:15px 7px 8px;line-height:1.7;font-size:16px}
+
+.photo-card p{
+padding:15px 7px 8px;
+line-height:1.7;
+font-size:16px;
+}
+
 .dreams{
 max-width:850px;
 margin:auto;
@@ -103,13 +214,19 @@ display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:18px;
 }
+
 .dream{
 background:rgba(255,255,255,.8);
 padding:25px;
 border-radius:20px;
 line-height:1.8;
 }
-.dream h3{color:#b36d89;margin-bottom:10px}
+
+.dream h3{
+color:#b36d89;
+margin-bottom:10px;
+}
+
 .letter{
 max-width:800px;
 margin:25px auto;
@@ -126,13 +243,16 @@ url("IMG_2608.jpeg");
 background-size:cover;
 background-position:center;
 }
+
 .letter p{margin-bottom:20px}
+
 .letter .salutation{
 font-size:27px;
 color:#a95778;
 font-weight:bold;
 margin-bottom:25px;
 }
+
 .closing{
 max-width:800px;
 margin:35px auto;
@@ -140,7 +260,14 @@ padding:30px;
 line-height:2;
 font-size:17px;
 }
-footer{padding:40px 15px;text-align:center;color:#a95778;font-style:italic}
+
+footer{
+padding:40px 15px;
+text-align:center;
+color:#a95778;
+font-style:italic;
+}
+
 .floating{
 position:fixed;
 bottom:-30px;
@@ -149,11 +276,13 @@ pointer-events:none;
 animation:floatUp 7s linear forwards;
 z-index:10;
 }
+
 @keyframes floatUp{
 0%{transform:translateY(0);opacity:0}
 15%{opacity:.8}
 100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
 }
+
 @media(max-width:600px){
 .gallery,.dreams{grid-template-columns:1fr}
 .photo-card img{height:300px}
@@ -163,14 +292,28 @@ h2{font-size:26px}
 }
 </style>
 </head>
-<body>
+
+<body class="intro-active">
+
+<!-- GİRİŞ EKRANI -->
+
+<div id="intro">
+<canvas id="matrixCanvas"></canvas>
+<div id="introText"></div>
+<div id="finalHeart">♥</div>
+</div>
+
+<!-- ANA SAYFA -->
 
 <div class="hero">
+
 <h1>Seninle Başlayan Hikâye</h1>
+
 <p>
 Bazı tesadüfler, insanın hayatındaki en güzel başlangıçtır.
 Ve benim en güzel tesadüfüm sen oldun...
 </p>
+
 <button onclick="startStory()">Hikâyemizi keşfet 💌</button>
 
 <button class="music-button" id="musicButton" onclick="toggleMusic()">
@@ -182,6 +325,7 @@ Bizim şarkımızı çal 🤍🎵
 </audio>
 
 <div class="small">Sana, kalbimin en güzel yerine...</div>
+
 </div>
 
 <main id="story">
@@ -200,27 +344,33 @@ Seninle başlayan bu hikâyenin her satırında biraz heyecan, biraz mutluluk ve
 
 <section>
 <h2>Bizim Hikâyemiz</h2>
+
 <div class="timeline">
+
 <div class="timeline-item">
 <h3>HİKÂYEMİZİN İLK SAYFASI 🌸</h3>
 <h3>İlk Tanışmamız</h3>
 <p>Belki sıradan bir gündü ama sonradan hayatımın en güzel başlangıcı oldu.</p>
 </div>
+
 <div class="timeline-item">
 <h3>GÜZEL ANILAR</h3>
 <h3>Birbirimizi Tanıdığımız Günler</h3>
 <p>Uzayan sohbetler, küçük gülüşler, birbirimizi daha yakından tanıdığımız o güzel zamanlar...</p>
 </div>
+
 <div class="timeline-item">
 <h3>BUGÜN</h3>
 <h3>İyi Ki Biz</h3>
 <p>Bugün geriye dönüp baktığımda, hayatımda olduğun için ne kadar şanslı olduğumu bir kez daha anlıyorum.</p>
 </div>
+
 </div>
 </section>
 
 <section>
 <h2>Birbirinden Güzel Anılarımız</h2>
+
 <div class="gallery">
 
 <div class="photo-card">
@@ -248,6 +398,7 @@ Seninle başlayan bu hikâyenin her satırında biraz heyecan, biraz mutluluk ve
 
 <section>
 <h2>Birlikte Kurduğumuz Hayaller</h2>
+
 <div class="dreams">
 
 <div class="dream">
@@ -275,6 +426,7 @@ Seninle başlayan bu hikâyenin her satırında biraz heyecan, biraz mutluluk ve
 
 <section>
 <h2>Sana Küçük Bir Mektup</h2>
+
 <div class="letter">
 
 <p class="salutation">Birtanem,</p>
@@ -300,6 +452,7 @@ Doğum günün kutlu olsun. İyi ki doğdun, iyi ki hayatımdasın sevgilim. �
 
 <section>
 <h2>Bu Hikâye Hiç Bitmesin...</h2>
+
 <div class="closing">
 
 <p>
@@ -334,40 +487,237 @@ Bir hikâye başladı ve ben onun hiç bitmesini istemiyorum... 🤍
 </footer>
 
 <script>
-function startStory(){
-document.getElementById("story").style.display="block";
-document.getElementById("story").scrollIntoView({behavior:"smooth"});
+
+/* MATRIX RAKAM YAĞMURU */
+
+const canvas=document.getElementById("matrixCanvas");
+const ctx=canvas.getContext("2d");
+
+let width;
+let height;
+let columns;
+let drops=[];
+let matrixInterval;
+
+const fontSize=9;
+const characters="0123456789";
+
+const pinkColors=[
+"#FF69B4",
+"#FF1493",
+"#FF00FF",
+"#FF85C8",
+"#FF2D95",
+"#F72585",
+"#FFB6D9",
+"#E60073"
+];
+
+function resizeCanvas(){
+
+const dpr=window.devicePixelRatio||1;
+
+width=window.innerWidth;
+height=window.innerHeight;
+
+canvas.width=width*dpr;
+canvas.height=height*dpr;
+
+canvas.style.width=width+"px";
+canvas.style.height=height+"px";
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+columns=Math.ceil(width/fontSize);
+
+drops=[];
+
+for(let i=0;i<columns;i++){
+drops[i]=Math.random()*-100;
 }
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+function drawMatrix(){
+
+ctx.fillStyle="rgba(0,0,0,0.13)";
+ctx.fillRect(0,0,width,height);
+
+ctx.font="9px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const digit=characters.charAt(
+Math.floor(Math.random()*characters.length)
+);
+
+const color=pinkColors[
+Math.floor(Math.random()*pinkColors.length)
+];
+
+ctx.fillStyle=color;
+ctx.shadowColor=color;
+ctx.shadowBlur=5;
+
+ctx.fillText(
+digit,
+i*fontSize,
+drops[i]*fontSize
+);
+
+ctx.shadowBlur=0;
+
+drops[i]+=Math.random()*3.5+2.5;
+
+if(drops[i]*fontSize>height && Math.random()>0.04){
+drops[i]=Math.random()*-35;
+}
+
+}
+
+}
+
+matrixInterval=setInterval(drawMatrix,25);
+
+/* YUMUŞAK YAZI GEÇİŞLERİ */
+
+const intro=document.getElementById("intro");
+const introText=document.getElementById("introText");
+const finalHeart=document.getElementById("finalHeart");
+
+function wait(ms){
+return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function showText(text,duration){
+
+introText.classList.remove("show");
+
+await wait(650);
+
+introText.textContent=text;
+
+await wait(100);
+
+introText.classList.add("show");
+
+await wait(duration);
+
+introText.classList.remove("show");
+
+await wait(650);
+
+}
+
+/* GİRİŞ SIRALAMASI */
+
+async function playIntro(){
+
+await wait(700);
+
+await showText("3",850);
+await showText("2",850);
+await showText("1",850);
+
+await showText("HAPPY",1250);
+await showText("BIRTHDAY",1450);
+await showText("MY LOVE",2200);
+
+/* KÜÇÜK SABİT KALP */
+
+finalHeart.classList.add("show");
+
+await wait(2800);
+
+/* ANA SİTEYE GEÇİŞ */
+
+intro.style.opacity="0";
+
+await wait(1450);
+
+clearInterval(matrixInterval);
+
+intro.style.display="none";
+
+document.body.classList.remove("intro-active");
+
+}
+
+playIntro();
+
+/* HİKÂYEYİ AÇ */
+
+function startStory(){
+
+document.getElementById("story").style.display="block";
+
+document.getElementById("story").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+/* MÜZİK */
 
 const ourSong=document.getElementById("ourSong");
 const musicButton=document.getElementById("musicButton");
 
 async function toggleMusic(){
+
 if(ourSong.paused){
+
 try{
+
 await ourSong.play();
+
 musicButton.textContent="Şarkımızı durdur 🤍";
+
 }catch(error){
+
 musicButton.textContent="Şarkı açılamadı, tekrar dene 🤍";
-}
-}else{
-ourSong.pause();
-musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
-}
+
 }
 
+}else{
+
+ourSong.pause();
+
+musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
+
+}
+
+}
+
+/* UÇUŞAN SEMBOLLER */
+
 function createHeart(){
+
 const symbols=["🤍","✨","🌸","🤍","🦋"];
+
 const item=document.createElement("div");
+
 item.className="floating";
-item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+item.textContent=symbols[
+Math.floor(Math.random()*symbols.length)
+];
+
 item.style.left=Math.random()*100+"vw";
+
 item.style.animationDuration=(5+Math.random()*4)+"s";
+
 document.body.appendChild(item);
+
 setTimeout(()=>item.remove(),9000);
+
 }
 
 setInterval(createHeart,1000);
+
 </script>
 
 </body>
