@@ -41,6 +41,20 @@ font:16px Georgia,serif;
 cursor:pointer;
 }
 .hero .small{margin-top:45px;font-style:italic;color:#a76d83}
+
+/* Müzik butonu */
+.music-button{
+margin-top:15px;
+padding:14px 25px;
+border:1px solid #d99bb2;
+border-radius:30px;
+background:rgba(255,255,255,.85);
+color:#a95778;
+font:16px Georgia,serif;
+cursor:pointer;
+}
+.music-button:active{transform:scale(.97)}
+
 #story{display:none}
 section{padding:65px 20px;text-align:center}
 h2{color:#a95778;font-size:30px;margin-bottom:28px}
@@ -158,6 +172,15 @@ Bazı tesadüfler, insanın hayatındaki en güzel başlangıçtır.
 Ve benim en güzel tesadüfüm sen oldun...
 </p>
 <button onclick="startStory()">Hikâyemizi keşfet 💌</button>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+Bizim şarkımızı çal 🤍🎵
+</button>
+
+<audio id="ourSong" preload="none">
+<source src="sarkimiz.m4a.m4a" type="audio/mp4">
+</audio>
+
 <div class="small">Sana, kalbimin en güzel yerine...</div>
 </div>
 
@@ -315,6 +338,27 @@ function startStory(){
 document.getElementById("story").style.display="block";
 document.getElementById("story").scrollIntoView({behavior:"smooth"});
 }
+
+const ourSong=document.getElementById("ourSong");
+const musicButton=document.getElementById("musicButton");
+
+async function toggleMusic(){
+if(ourSong.paused){
+try{
+await ourSong.play();
+musicButton.textContent="Şarkımızı durdur 🤍";
+}catch(error){
+musicButton.textContent="Şarkı açılamadı, tekrar dene 🤍";
+}
+}else{
+ourSong.pause();
+musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
+}
+}
+
+ourSong.addEventListener("ended",()=>{
+musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
+});
 
 function createHeart(){
 const symbols=["🤍","✨","🌸","🤍","🦋"];
