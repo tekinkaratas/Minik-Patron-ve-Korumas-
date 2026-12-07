@@ -63,25 +63,33 @@ text-shadow:
 0 0 22px rgba(244,194,215,.3);
 }
 
+/* MY LOVE SONRASI SABİT KALP */
+
+#finalHeart{
+position:absolute;
+z-index:3;
+width:42px;
+height:38px;
+opacity:0;
+transition:opacity 1s ease;
+filter:
+drop-shadow(0 0 8px #F4C2D7)
+drop-shadow(0 0 15px rgba(244,194,215,.7));
+}
+
+#finalHeart svg{
+display:block;
+width:100%;
+height:100%;
+}
+
+#finalHeart.show{opacity:1}
+
 #introText.show{
 opacity:1;
 filter:blur(0);
 transform:translateY(0);
 }
-
-#finalHeart{
-position:absolute;
-z-index:3;
-font-size:42px;
-color:#F4C2D7;
-opacity:0;
-text-shadow:
-0 0 8px #F4C2D7,
-0 0 20px rgba(244,194,215,.7);
-transition:opacity 1s ease;
-}
-
-#finalHeart.show{opacity:1}
 
 /* =========================
    DOKUNMA EKRANI
@@ -594,7 +602,22 @@ h2{font-size:26px}
 <div id="intro">
 <canvas id="matrixCanvas"></canvas>
 <div id="introText"></div>
-<div id="finalHeart">♥</div>
+
+<!-- FONT SEMBOLÜ YERİNE SABİT SVG KALP -->
+<div id="finalHeart">
+<svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="
+M50 84
+C43 77 8 52 8 29
+C8 13 20 5 34 7
+C42 8 47 14 50 22
+C53 14 59 8 67 7
+C81 5 92 14 92 29
+C92 52 57 77 50 84Z
+" fill="#F4C2D7"/>
+</svg>
+</div>
+
 </div>
 
 <!-- DOKUNMA EKRANI -->
