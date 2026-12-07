@@ -121,7 +121,7 @@ text-align:left;
 line-height:2;
 font-size:17px;
 background-image:
-linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),
+linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),
 url("IMG_2608.jpeg");
 background-size:cover;
 background-position:center;
@@ -177,7 +177,7 @@ Ve benim en güzel tesadüfüm sen oldun...
 Bizim şarkımızı çal 🤍🎵
 </button>
 
-<audio id="ourSong" preload="none">
+<audio id="ourSong" preload="none" loop>
 <source src="sarkimiz.m4a.m4a" type="audio/mp4">
 </audio>
 
@@ -202,9 +202,9 @@ Seninle başlayan bu hikâyenin her satırında biraz heyecan, biraz mutluluk ve
 <h2>Bizim Hikâyemiz</h2>
 <div class="timeline">
 <div class="timeline-item">
-<h3>İLK SAYFA 🌸</h3>
+<h3>HİKÂYEMİZİN İLK SAYFASI 🌸</h3>
 <h3>İlk Tanışmamız</h3>
-<p>Belki sıradan bir gündü ama sonradan hayatımın en güzel başlangıçlarından biri oldu.</p>
+<p>Belki sıradan bir gündü ama sonradan hayatımın en güzel başlangıcı oldu.</p>
 </div>
 <div class="timeline-item">
 <h3>GÜZEL ANILAR</h3>
@@ -261,12 +261,12 @@ Seninle başlayan bu hikâyenin her satırında biraz heyecan, biraz mutluluk ve
 </div>
 
 <div class="dream">
-<h3>🏡 Ortak Hayaller</h3>
+<h3>🏡 Hayallerimiz</h3>
 <p>Bir gün bugün kurduğumuz hayallere bakıp, hepsini birlikte gerçekleştirdiğimiz için gülümseyeceğiz.</p>
 </div>
 
 <div class="dream">
-<h3>♾️ Nice Yıllara</h3>
+<h3>♾️ Nice Yıllara Bitanem</h3>
 <p>Kaç mevsim geçerse geçsin, her yeni başlangıçta yine senin yanında olmak istiyorum.</p>
 </div>
 
@@ -355,10 +355,6 @@ ourSong.pause();
 musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
 }
 }
-
-ourSong.addEventListener("ended",()=>{
-musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
-});
 
 function createHeart(){
 const symbols=["🤍","✨","🌸","🤍","🦋"];
