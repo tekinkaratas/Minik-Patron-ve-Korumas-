@@ -101,8 +101,6 @@ text-shadow:
 0 0 22px rgba(244,194,215,.3);
 }
 
-/* MY LOVE SONRASI SABİT KALP */
-
 #finalHeart{
 position:absolute;
 z-index:3;
@@ -127,6 +125,428 @@ height:100%;
 opacity:1;
 filter:blur(0);
 transform:translateY(0);
+}
+
+/* =========================
+   TOHUM VE ÇİÇEK SAHNESİ
+========================= */
+
+#flowerScene{
+position:fixed;
+inset:0;
+z-index:9500;
+background:#000;
+display:none;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+#flowerScene.visible{
+display:flex;
+opacity:1;
+}
+
+#flowerSeedButton{
+position:absolute;
+z-index:20;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+padding:16px 25px;
+border:1px solid rgba(194,125,255,.8);
+border-radius:35px;
+background:rgba(12,5,24,.8);
+color:#e5c7ff;
+font-family:Georgia,serif;
+font-size:clamp(13px,3.5vw,17px);
+letter-spacing:.4px;
+white-space:nowrap;
+cursor:pointer;
+box-shadow:
+0 0 12px rgba(171,90,255,.45),
+0 0 30px rgba(130,60,220,.2);
+text-shadow:0 0 10px #bd83ff;
+transition:opacity .8s ease,transform .8s ease;
+}
+
+#flowerSeedButton.hidden{
+opacity:0;
+pointer-events:none;
+transform:translate(-50%,-50%) scale(.8);
+}
+
+#flowerGarden{
+position:relative;
+width:min(100vw,650px);
+height:min(100vh,760px);
+min-height:500px;
+opacity:0;
+transform:translateY(25px) scale(.94);
+transition:opacity 1s ease,transform 1.5s ease;
+}
+
+#flowerScene.growing #flowerGarden{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+/* IŞIK PARÇACIKLARI */
+
+.flower-spark{
+position:absolute;
+width:5px;
+height:5px;
+border-radius:50%;
+background:#d9a8ff;
+box-shadow:
+0 0 8px #bd70ff,
+0 0 18px #a64dff,
+0 0 28px #8b35ff;
+opacity:0;
+animation:sparkFloat 3s ease-in-out infinite;
+}
+
+.flower-spark:nth-child(1){left:47%;top:12%;animation-delay:.3s}
+.flower-spark:nth-child(2){left:57%;top:18%;animation-delay:1s}
+.flower-spark:nth-child(3){left:32%;top:32%;animation-delay:1.5s}
+.flower-spark:nth-child(4){left:75%;top:29%;animation-delay:.8s}
+.flower-spark:nth-child(5){left:22%;top:55%;animation-delay:1.8s}
+.flower-spark:nth-child(6){left:83%;top:60%;animation-delay:.5s}
+.flower-spark:nth-child(7){left:62%;top:43%;animation-delay:1.2s}
+.flower-spark:nth-child(8){left:40%;top:22%;animation-delay:2s}
+
+@keyframes sparkFloat{
+0%,100%{opacity:0;transform:translateY(12px) scale(.5)}
+50%{opacity:.9;transform:translateY(-12px) scale(1.2)}
+}
+
+/* ZEMİN IŞIĞI */
+
+.flower-ground-glow{
+position:absolute;
+bottom:5%;
+left:50%;
+width:75%;
+height:90px;
+transform:translateX(-50%);
+background:radial-gradient(ellipse,rgba(112,39,180,.3),transparent 70%);
+filter:blur(15px);
+opacity:0;
+transition:opacity 2s ease;
+}
+
+#flowerScene.growing .flower-ground-glow{opacity:1}
+
+/* ÇİÇEKLERİN ANA KONUMU */
+
+.flower{
+position:absolute;
+bottom:11%;
+width:32%;
+height:75%;
+}
+
+.flower--one{
+left:15%;
+height:61%;
+}
+
+.flower--two{
+left:37%;
+height:82%;
+z-index:3;
+}
+
+.flower--three{
+left:59%;
+height:67%;
+z-index:2;
+}
+
+/* SAP */
+
+.flower__line{
+position:absolute;
+bottom:0;
+left:50%;
+width:9px;
+height:0;
+transform:translateX(-50%);
+border-radius:50% 50% 0 0;
+background:linear-gradient(90deg,#153e29,#4aa56a,#16472d);
+box-shadow:0 0 10px rgba(49,173,102,.35);
+transition:height 3s cubic-bezier(.2,.7,.2,1);
+}
+
+#flowerScene.growing .flower--one .flower__line{height:66%;transition-delay:.3s}
+#flowerScene.growing .flower--two .flower__line{height:88%;transition-delay:.7s}
+#flowerScene.growing .flower--three .flower__line{height:73%;transition-delay:.5s}
+
+/* SAP ÜZERİNDEKİ YAPRAKLAR */
+
+.flower__line__leaf{
+position:absolute;
+width:75px;
+height:34px;
+opacity:0;
+transform:scale(.1);
+background:linear-gradient(135deg,#2c8b50,#69c77b 45%,#17472d);
+border-radius:100% 0 100% 0;
+box-shadow:0 0 10px rgba(57,170,100,.25);
+transition:opacity 1s ease,transform 1.2s ease;
+}
+
+.flower__line__leaf:after{
+content:"";
+position:absolute;
+left:10%;
+top:50%;
+width:80%;
+height:1px;
+background:rgba(191,255,190,.4);
+transform:rotate(-15deg);
+}
+
+.flower__line__leaf--left{
+right:3px;
+transform-origin:right center;
+transform:rotate(28deg) scale(.1);
+}
+
+.flower__line__leaf--right{
+left:3px;
+transform-origin:left center;
+border-radius:0 100% 0 100%;
+transform:rotate(-28deg) scale(.1);
+}
+
+.flower__line__leaf--a{bottom:28%}
+.flower__line__leaf--b{bottom:48%}
+.flower__line__leaf--c{bottom:63%}
+
+#flowerScene.growing .flower__line__leaf{
+opacity:1;
+transform:rotate(0) scale(1);
+}
+
+#flowerScene.growing .flower__line__leaf--a{transition-delay:2.1s}
+#flowerScene.growing .flower__line__leaf--b{transition-delay:2.5s}
+#flowerScene.growing .flower__line__leaf--c{transition-delay:2.8s}
+
+/* ÇİÇEK BAŞI */
+
+.flower__head{
+position:absolute;
+left:50%;
+bottom:62%;
+width:155px;
+height:125px;
+transform:translate(-50%,25px) scale(.05);
+opacity:0;
+transition:
+opacity 1s ease,
+transform 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.flower--one .flower__head{bottom:63%}
+.flower--two .flower__head{bottom:86%}
+.flower--three .flower__head{bottom:72%}
+
+#flowerScene.growing .flower__head{
+opacity:1;
+transform:translate(-50%,0) scale(1);
+}
+
+.flower--one .flower__head{transition-delay:3.1s}
+.flower--two .flower__head{transition-delay:3.5s}
+.flower--three .flower__head{transition-delay:3.3s}
+
+/* LALE TAÇ YAPRAKLARI */
+
+.flower__petal{
+position:absolute;
+bottom:13px;
+left:50%;
+width:58px;
+height:92px;
+border-radius:70% 70% 35% 35%;
+background:linear-gradient(
+110deg,
+#7651c5 0%,
+#c9a5ff 35%,
+#a779ed 65%,
+#56339e 100%
+);
+border:1px solid rgba(226,198,255,.55);
+box-shadow:
+inset 4px 0 12px rgba(255,255,255,.2),
+0 0 15px rgba(172,112,255,.45);
+transform-origin:bottom center;
+}
+
+.flower__petal--left{
+transform:translateX(-80%) rotate(-36deg);
+}
+
+.flower__petal--right{
+transform:translateX(-20%) rotate(36deg);
+}
+
+.flower__petal--center{
+width:62px;
+height:105px;
+bottom:18px;
+transform:translateX(-50%);
+z-index:3;
+background:linear-gradient(
+100deg,
+#8b65d4,
+#e0c6ff 45%,
+#a67be9
+);
+}
+
+.flower__petal--back{
+width:53px;
+height:85px;
+bottom:22px;
+transform:translateX(-50%) scale(.88);
+z-index:0;
+background:linear-gradient(90deg,#5935a2,#b68af1,#7750bf);
+}
+
+.flower__cup{
+position:absolute;
+z-index:5;
+left:50%;
+bottom:10px;
+width:72px;
+height:28px;
+transform:translateX(-50%);
+border-radius:50%;
+background:linear-gradient(180deg,#e4caff,#9a6bdc 55%,#58349d);
+border:2px solid rgba(235,215,255,.8);
+box-shadow:
+0 0 12px #bd8aff,
+inset 0 3px 7px rgba(255,255,255,.6);
+}
+
+.flower__cup:after{
+content:"";
+position:absolute;
+left:14px;
+top:6px;
+width:42px;
+height:10px;
+border-radius:50%;
+background:#56318e;
+box-shadow:0 0 8px #e1baff;
+}
+
+/* ÇİÇEK IŞIĞI */
+
+.flower__aura{
+position:absolute;
+z-index:-1;
+left:50%;
+top:28%;
+width:180px;
+height:180px;
+transform:translate(-50%,-50%);
+border-radius:50%;
+background:radial-gradient(circle,rgba(164,91,255,.25),transparent 68%);
+filter:blur(10px);
+opacity:0;
+transition:opacity 2s ease;
+}
+
+#flowerScene.growing .flower__aura{
+opacity:1;
+transition-delay:4s;
+}
+
+/* ÇEVREDEKİ UZUN BİTKİLER */
+
+.garden-grass{
+position:absolute;
+bottom:7%;
+width:8px;
+height:0;
+border-radius:100% 0 0 0;
+transform-origin:bottom center;
+background:linear-gradient(90deg,#123c27,#4caa66,#17452b);
+box-shadow:0 0 8px rgba(58,160,89,.3);
+transition:height 2.8s ease;
+}
+
+#flowerScene.growing .garden-grass{height:30%}
+.garden-grass--1{left:8%;transform:rotate(-22deg)}
+.garden-grass--2{left:12%;transform:rotate(13deg);transition-delay:.3s}
+.garden-grass--3{left:22%;transform:rotate(-9deg);transition-delay:.5s}
+.garden-grass--4{right:9%;transform:rotate(20deg);transition-delay:.4s}
+.garden-grass--5{right:14%;transform:rotate(-15deg);transition-delay:.2s}
+.garden-grass--6{right:23%;transform:rotate(10deg);transition-delay:.6s}
+
+/* YAN BİTKİ YAPRAKLARI */
+
+.garden-leaf{
+position:absolute;
+bottom:8%;
+width:95px;
+height:32px;
+border-radius:100% 0 100% 0;
+background:linear-gradient(120deg,#153c27,#4ca968 50%,#1a4b30);
+transform-origin:bottom left;
+opacity:0;
+transition:opacity 1.2s ease,transform 1.8s ease;
+box-shadow:0 0 12px rgba(54,163,91,.2);
+}
+
+.garden-leaf:after{
+content:"";
+position:absolute;
+width:90%;
+height:1px;
+top:50%;
+left:5%;
+background:rgba(196,255,200,.35);
+transform:rotate(-8deg);
+}
+
+.garden-leaf--left{
+left:8%;
+transform:rotate(-35deg) scale(.1);
+}
+
+.garden-leaf--left2{
+left:13%;
+bottom:14%;
+transform:rotate(-60deg) scale(.1);
+}
+
+.garden-leaf--right{
+right:8%;
+transform:scaleX(-1) rotate(-35deg) scale(.1);
+}
+
+.garden-leaf--right2{
+right:12%;
+bottom:15%;
+transform:scaleX(-1) rotate(-58deg) scale(.1);
+}
+
+#flowerScene.growing .garden-leaf{
+opacity:1;
+transform:rotate(-25deg) scale(1);
+transition-delay:1.8s;
+}
+
+#flowerScene.growing .garden-leaf--right,
+#flowerScene.growing .garden-leaf--right2{
+transform:scaleX(-1) rotate(-25deg) scale(1);
 }
 
 /* =========================
@@ -222,8 +642,6 @@ gap:10px;
 padding:35px 5%;
 }
 
-/* MEKTUP SOLDA */
-
 .tree-message-area{
 grid-column:1;
 grid-row:1;
@@ -249,8 +667,6 @@ transition:opacity 1.2s ease;
 }
 
 #treeMessage.visible{opacity:1}
-
-/* AĞAÇ SAĞDA */
 
 .tree-visual{
 grid-column:2;
@@ -319,8 +735,6 @@ to{stroke-dashoffset:0}
 to{stroke-dashoffset:0}
 }
 
-/* YAPRAKLAR */
-
 .tree-leaf{
 opacity:0;
 transition:opacity .65s ease;
@@ -333,14 +747,10 @@ stroke:rgba(255,255,255,.12);
 stroke-width:.7;
 }
 
-/* UÇAN YAPRAKLAR */
-
 .falling-leaf{
 pointer-events:none;
 opacity:1;
 }
-
-/* DEVAM BUTONU */
 
 #continueButton{
 position:absolute;
@@ -575,7 +985,6 @@ z-index:10;
 
 /* =========================
    MOBİL UYUM
-   AĞAÇ VE YAZI YAN YANA KALIR
 ========================= */
 
 @media(max-width:600px){
@@ -586,9 +995,7 @@ gap:0;
 padding:15px 8px;
 }
 
-.tree-message-area{
-padding:5px;
-}
+.tree-message-area{padding:5px}
 
 #treeMessage{
 font-size:clamp(11px,3.1vw,15px);
@@ -600,9 +1007,7 @@ height:75vh;
 min-height:350px;
 }
 
-#heartTree{
-width:100%;
-}
+#heartTree{width:100%}
 
 #continueButton{
 bottom:12px;
@@ -634,6 +1039,62 @@ h2{font-size:26px}
 padding:14px 21px;
 font-size:13px;
 }
+
+#flowerGarden{
+width:100vw;
+height:82vh;
+min-height:470px;
+}
+
+.flower{
+width:34%;
+}
+
+.flower--one{left:8%}
+.flower--two{left:34%}
+.flower--three{left:60%}
+
+.flower__head{
+transform:translate(-50%,25px) scale(.05);
+width:125px;
+height:110px;
+}
+
+.flower__petal{
+width:48px;
+height:78px;
+}
+
+.flower__petal--center{
+width:52px;
+height:90px;
+}
+
+.flower__cup{
+width:62px;
+height:24px;
+}
+
+.flower__line__leaf{
+width:58px;
+height:27px;
+}
+
+.garden-leaf{
+width:70px;
+height:25px;
+}
+
+.garden-grass{
+width:6px;
+}
+}
+
+@media(max-height:600px){
+#flowerGarden{
+height:95vh;
+min-height:430px;
+}
 }
 </style>
 </head>
@@ -651,7 +1112,6 @@ Bu güzel anı başlatmak için dokun
 
 <div id="introText"></div>
 
-<!-- FONT SEMBOLÜ YERİNE SABİT SVG KALP -->
 <div id="finalHeart">
 <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <path d="
@@ -666,11 +1126,110 @@ C92 52 57 77 50 84Z
 </svg>
 </div>
 
-<!-- MATRIX MÜZİĞİ -->
 <audio id="matrixSong" preload="auto">
 <source src="Happy%20birthday.m4a.m4a" type="audio/mp4">
 </audio>
+</div>
 
+<!-- TOHUM VE ÇİÇEK SAHNESİ -->
+
+<div id="flowerScene">
+
+<button id="flowerSeedButton">
+aşk tohumlarından bir tanesi
+</button>
+
+<div id="flowerGarden">
+
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+<div class="flower-spark"></div>
+
+<div class="flower-ground-glow"></div>
+
+<!-- SOLDAKİ ÇİÇEK -->
+
+<div class="flower flower--one">
+
+<div class="flower__line">
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--a"></div>
+<div class="flower__line__leaf flower__line__leaf--right flower__line__leaf--b"></div>
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--c"></div>
+</div>
+
+<div class="flower__head">
+<div class="flower__aura"></div>
+<div class="flower__petal flower__petal--back"></div>
+<div class="flower__petal flower__petal--left"></div>
+<div class="flower__petal flower__petal--right"></div>
+<div class="flower__petal flower__petal--center"></div>
+<div class="flower__cup"></div>
+</div>
+
+</div>
+
+<!-- ORTADAKİ UZUN ÇİÇEK -->
+
+<div class="flower flower--two">
+
+<div class="flower__line">
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--a"></div>
+<div class="flower__line__leaf flower__line__leaf--right flower__line__leaf--b"></div>
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--c"></div>
+</div>
+
+<div class="flower__head">
+<div class="flower__aura"></div>
+<div class="flower__petal flower__petal--back"></div>
+<div class="flower__petal flower__petal--left"></div>
+<div class="flower__petal flower__petal--right"></div>
+<div class="flower__petal flower__petal--center"></div>
+<div class="flower__cup"></div>
+</div>
+
+</div>
+
+<!-- SAĞDAKİ ÇİÇEK -->
+
+<div class="flower flower--three">
+
+<div class="flower__line">
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--a"></div>
+<div class="flower__line__leaf flower__line__leaf--right flower__line__leaf--b"></div>
+<div class="flower__line__leaf flower__line__leaf--left flower__line__leaf--c"></div>
+</div>
+
+<div class="flower__head">
+<div class="flower__aura"></div>
+<div class="flower__petal flower__petal--back"></div>
+<div class="flower__petal flower__petal--left"></div>
+<div class="flower__petal flower__petal--right"></div>
+<div class="flower__petal flower__petal--center"></div>
+<div class="flower__cup"></div>
+</div>
+
+</div>
+
+<!-- ÇEVREDEKİ YEŞİL BİTKİLER -->
+
+<div class="garden-grass garden-grass--1"></div>
+<div class="garden-grass garden-grass--2"></div>
+<div class="garden-grass garden-grass--3"></div>
+<div class="garden-grass garden-grass--4"></div>
+<div class="garden-grass garden-grass--5"></div>
+<div class="garden-grass garden-grass--6"></div>
+
+<div class="garden-leaf garden-leaf--left"></div>
+<div class="garden-leaf garden-leaf--left2"></div>
+<div class="garden-leaf garden-leaf--right"></div>
+<div class="garden-leaf garden-leaf--right2"></div>
+
+</div>
 </div>
 
 <!-- DOKUNMA EKRANI -->
@@ -719,8 +1278,6 @@ C81 65 61 81 50 88 Z"/>
 
 <line id="treeGround" x1="70" y1="605" x2="530" y2="605"/>
 
-<!-- GÖVDE -->
-
 <g id="treeBranches">
 
 <path class="tree-trunk" stroke="url(#trunkGradient)"
@@ -742,8 +1299,6 @@ d="M300 430 C335 385 350 330 360 275"/>
 d="M300 490 C300 430 300 370 300 315"/>
 
 </g>
-
-<!-- YAPRAKLAR BURAYA EKLENECEK -->
 
 <g id="leafCanopy"></g>
 
@@ -959,7 +1514,8 @@ let columns;
 let drops=[];
 let matrixInterval=null;
 
-const fontSize=9;
+const fontSize=8;
+const columnWidth=6;
 const characters="0123456789";
 
 const pinkColors=[
@@ -988,11 +1544,11 @@ canvas.style.height=height+"px";
 
 ctx.setTransform(dpr,0,0,dpr,0,0);
 
-columns=Math.ceil(width/fontSize);
+columns=Math.ceil(width/columnWidth);
 drops=[];
 
 for(let i=0;i<columns;i++){
-drops[i]=Math.random()*-100;
+drops[i]=Math.random()*-height/fontSize;
 }
 
 ctx.fillStyle="#000";
@@ -1005,10 +1561,11 @@ window.addEventListener("resize",resizeCanvas);
 
 function drawMatrix(){
 
-ctx.fillStyle="rgba(0,0,0,0.13)";
+ctx.fillStyle="rgba(0,0,0,0.16)";
 ctx.fillRect(0,0,width,height);
 
-ctx.font="9px monospace";
+ctx.font="8px monospace";
+ctx.textBaseline="top";
 
 for(let i=0;i<drops.length;i++){
 
@@ -1022,15 +1579,17 @@ Math.floor(Math.random()*pinkColors.length)
 
 ctx.fillStyle=color;
 ctx.shadowColor=color;
-ctx.shadowBlur=5;
+ctx.shadowBlur=4;
 
-ctx.fillText(digit,i*fontSize,drops[i]*fontSize);
+ctx.fillText(digit,i*columnWidth,drops[i]*fontSize);
 
 ctx.shadowBlur=0;
 
-drops[i]+=Math.random()*3.5+2.5;
+/* Rakamlar çok hızlı akar */
 
-if(drops[i]*fontSize>height && Math.random()>0.04){
+drops[i]+=1.2+Math.random()*1.5;
+
+if(drops[i]*fontSize>height && Math.random()>.025){
 drops[i]=Math.random()*-35;
 }
 
@@ -1046,6 +1605,8 @@ const intro=document.getElementById("intro");
 const introText=document.getElementById("introText");
 const finalHeart=document.getElementById("finalHeart");
 const tapScreen=document.getElementById("tapScreen");
+const flowerScene=document.getElementById("flowerScene");
+const flowerSeedButton=document.getElementById("flowerSeedButton");
 
 const startIntroButton=document.getElementById("startIntroButton");
 const matrixSong=document.getElementById("matrixSong");
@@ -1056,7 +1617,7 @@ function wait(ms){
 return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-/* BUTONA BASILINCA MATRIX VE MÜZİK BAŞLAR */
+/* MATRIX VE MÜZİK BAŞLAR */
 
 function startIntroFromButton(){
 
@@ -1070,7 +1631,7 @@ const musicPromise=matrixSong.play();
 
 drawMatrix();
 
-matrixInterval=setInterval(drawMatrix,25);
+matrixInterval=setInterval(drawMatrix,16);
 
 if(musicPromise){
 musicPromise.catch(error=>{
@@ -1120,7 +1681,7 @@ finalHeart.classList.add("show");
 
 await wait(2800);
 
-/* MATRIX BİTER BİTMEZ MÜZİK DURUR */
+/* MATRIX BİTER, MÜZİK DURUR */
 
 clearInterval(matrixInterval);
 matrixInterval=null;
@@ -1128,13 +1689,56 @@ matrixInterval=null;
 matrixSong.pause();
 matrixSong.currentTime=0;
 
-/* DOKUNMA EKRANINA GEÇİŞ */
+/* ÖNCE SİYAH ÇİÇEK EKRANI AÇILIR */
 
 intro.style.opacity="0";
 
 await wait(1100);
 
 intro.style.display="none";
+
+flowerScene.style.display="flex";
+
+requestAnimationFrame(()=>{
+flowerScene.classList.add("visible");
+});
+
+}
+
+/* =========================
+   ÇİÇEK SAHNESİ
+========================= */
+
+let flowerStarted=false;
+
+flowerSeedButton.addEventListener("click",startFlower);
+
+async function startFlower(){
+
+if(flowerStarted)return;
+flowerStarted=true;
+
+/* Tohum butonu kaybolur */
+
+flowerSeedButton.classList.add("hidden");
+
+await wait(650);
+
+/* Çiçekler büyümeye başlar */
+
+flowerScene.classList.add("growing");
+
+/* Sap, yaprak ve çiçeklerin açılması tamamlanır */
+
+await wait(8500);
+
+/* Çiçek sahnesinden dokun ekranına geçiş */
+
+flowerScene.style.opacity="0";
+
+await wait(1000);
+
+flowerScene.style.display="none";
 
 tapScreen.style.display="flex";
 
@@ -1193,9 +1797,6 @@ if(heartEquation(x,y)<=0){
 const px=centerX+x*scaleX;
 const py=centerY-y*scaleY;
 
-/* Dış çizgiyi de doldurmak için
-   hafif rastgele yoğunluk */
-
 if(Math.random()<.93){
 
 const actualX=px+(Math.random()-.5)*7;
@@ -1216,8 +1817,6 @@ group.setAttribute(
 );
 
 const leaf=document.createElementNS(svgNS,"path");
-
-/* Gerçek yaprak formu */
 
 leaf.setAttribute("d",
 "M0 0 C-8 -7 -10 -19 -3 -25 C1 -29 5 -25 6 -20 C13 -13 9 -5 0 0 Z"
@@ -1275,11 +1874,7 @@ await wait(250);
 
 heartTree.classList.add("growing");
 
-/* Gövde ve dallar büyür */
-
 await wait(3600);
-
-/* Kalp şeklindeki yapraklar görünür */
 
 const sortedLeaves=[...leaves].sort((a,b)=>{
 return a.y-b.y;
@@ -1295,11 +1890,7 @@ sortedLeaves[i].element.classList.add("show");
 
 await wait(sortedLeaves.length*8+1100);
 
-/* YAPRAKLAR RÜZGÂRLA SOLA UÇAR */
-
 await blowLeaves();
-
-/* Uçuş bittikten sonra yazı başlar */
 
 await wait(350);
 
@@ -1309,7 +1900,6 @@ typeMessage();
 
 /* =========================
    YAPRAKLARI SOLA UÇUR
-   Orijinal yapraklar yerinde kalır.
 ========================= */
 
 async function blowLeaves(){
@@ -1320,16 +1910,12 @@ heartTree.appendChild(flyingLayer);
 
 const chosen=[];
 
-/* Yaprakların bir kısmını seç */
-
 const count=Math.min(58,leaves.length);
 
 const shuffled=[...leaves].sort(()=>Math.random()-.5);
 
 for(let i=0;i<count;i++){
-
 chosen.push(shuffled[i]);
-
 }
 
 const flying=[];
@@ -1402,14 +1988,10 @@ item.element.setAttribute("opacity",item.opacity);
 }
 
 if(elapsed<duration){
-
 requestAnimationFrame(animate);
-
 }else{
-
 flyingLayer.remove();
 resolve();
-
 }
 
 }
