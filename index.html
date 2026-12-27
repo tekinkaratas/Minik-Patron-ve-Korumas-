@@ -208,8 +208,6 @@ height:100%;
 overflow:visible;
 }
 
-/* IŞIK PARÇACIKLARI */
-
 .flower-spark{
 position:absolute;
 width:5px;
@@ -238,8 +236,6 @@ animation:sparkFloat 3s ease-in-out infinite;
 50%{opacity:.9;transform:translateY(-12px) scale(1.2)}
 }
 
-/* ZEMİN IŞIĞI */
-
 .flower-ground-glow{
 position:absolute;
 bottom:5%;
@@ -254,8 +250,6 @@ transition:opacity 2s ease;
 }
 
 #flowerScene.growing .flower-ground-glow{opacity:1}
-
-/* ORTAK KÖK VE KIVRIMLI SAPLAR */
 
 .lotus-stem{
 fill:none;
@@ -280,8 +274,6 @@ animation:growStem 3.5s cubic-bezier(.2,.7,.2,1) forwards;
 to{stroke-dashoffset:0}
 }
 
-/* SAP YAPRAKLARI */
-
 .lotus-stem-leaf{
 fill:url(#stemLeafGradient);
 stroke:#8ad39b;
@@ -304,8 +296,6 @@ animation:stemLeafOpen 1.4s ease forwards;
 .stem-leaf-two{animation-delay:2.5s!important}
 .stem-leaf-three{animation-delay:2.8s!important}
 
-/* LOTUS ÇİÇEKLERİ */
-
 .lotus-flower{
 transform-box:fill-box;
 transform-origin:center bottom;
@@ -321,7 +311,6 @@ transform-origin:50% 100%;
 transform:translateY(13px) scale(.12,.15);
 }
 
-/* Taç yaprakları merkezden dışarı doğru yelpaze gibi açılır. */
 .petal-1{--open-x:-17px;--open-y:-5px;--open-rotation:-13deg}
 .petal-2{--open-x:17px;--open-y:-5px;--open-rotation:13deg}
 .petal-3{--open-x:-22px;--open-y:2px;--open-rotation:-19deg}
@@ -341,13 +330,11 @@ animation:lotusPetalOpen 1.7s cubic-bezier(.2,.75,.2,1) forwards;
 opacity:0;
 transform:translateY(13px) scale(.12,.15) rotate(0deg);
 }
-42%{
-opacity:1;
-}
+42%{opacity:1}
 100%{
 opacity:1;
 transform:translate(var(--open-x,0px),var(--open-y,0px))
-           rotate(var(--open-rotation,0deg)) scale(1,1);
+rotate(var(--open-rotation,0deg)) scale(1,1);
 }
 }
 
@@ -370,9 +357,7 @@ animation:lotusCenterAppear 1.3s ease forwards;
 to{opacity:1;transform:scale(1)}
 }
 
-.lotus-aura{
-opacity:0;
-}
+.lotus-aura{opacity:0}
 
 #flowerScene.growing .lotus-aura{
 animation:auraAppear 2.5s ease forwards;
@@ -382,8 +367,6 @@ animation-delay:4s;
 @keyframes auraAppear{
 to{opacity:1}
 }
-
-/* ÇİÇEKLERİN AÇILMA SIRASI */
 
 .flower-left .petal-1{animation-delay:3.5s!important}
 .flower-left .petal-2{animation-delay:3.65s!important}
@@ -419,8 +402,6 @@ to{opacity:1}
 .flower-center .lotus-center{animation-delay:5.3s!important}
 .flower-right .lotus-center{animation-delay:5.1s!important}
 
-/* EĞRELTİ OTUNA BENZEYEN YAN BİTKİLER */
-
 .fern-stem{
 fill:none;
 stroke:#397d4b;
@@ -453,10 +434,7 @@ animation:fernLeafGrow 1.2s ease forwards;
 }
 
 @keyframes fernLeafGrow{
-to{
-opacity:1;
-transform:scale(1);
-}
+to{opacity:1;transform:scale(1)}
 }
 
 .fern-left .fern-leaf:nth-of-type(1){animation-delay:1.5s!important}
@@ -476,8 +454,6 @@ transform:scale(1);
 .fern-right .fern-leaf:nth-of-type(6){animation-delay:2.45s!important}
 .fern-right .fern-leaf:nth-of-type(7){animation-delay:2.6s!important}
 .fern-right .fern-leaf:nth-of-type(8){animation-delay:2.75s!important}
-
-/* ÖN TARAFTAKİ KISA ÇİMENLER */
 
 .front-grass{
 fill:none;
@@ -916,6 +892,275 @@ font-weight:bold;
 margin-bottom:25px;
 }
 
+/* =========================
+   YENİ HEDİYE KUTUSU
+========================= */
+
+.gift-section{
+padding:75px 18px 90px;
+text-align:center;
+background:linear-gradient(145deg,#fff4f7,#fce8ef,#fff8fa);
+}
+
+.gift-section h2{
+font-size:clamp(23px,5vw,30px);
+margin-bottom:12px;
+}
+
+.gift-subtitle{
+max-width:550px;
+margin:0 auto 35px;
+font-size:15px;
+line-height:1.8;
+color:#987080;
+}
+
+.gift-stage{
+width:100%;
+max-width:650px;
+margin:0 auto;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.gift-box-area{
+width:min(82vw,370px);
+height:300px;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+perspective:1000px;
+}
+
+.gift-box{
+position:absolute;
+bottom:25px;
+width:245px;
+height:165px;
+border-radius:5px 5px 13px 13px;
+background:linear-gradient(135deg,#f6bfd2,#ed9fbd);
+box-shadow:
+0 17px 30px rgba(164,91,119,.2),
+inset 0 3px 8px rgba(255,255,255,.55);
+z-index:2;
+}
+
+.gift-box::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+transform:translateX(-50%);
+width:38px;
+height:100%;
+background:linear-gradient(90deg,#fff0f5,#fff9fb,#f8dce6);
+}
+
+.gift-box::after{
+content:"";
+position:absolute;
+left:0;
+right:0;
+top:50%;
+height:28px;
+transform:translateY(-50%);
+background:linear-gradient(180deg,#fff5f8,#f7dce6);
+}
+
+.gift-lid{
+position:absolute;
+z-index:5;
+bottom:180px;
+left:50%;
+transform:translateX(-50%);
+width:275px;
+height:45px;
+border-radius:7px;
+background:linear-gradient(135deg,#f8c9d9,#e99ab7);
+box-shadow:0 7px 13px rgba(164,91,119,.15);
+transform-origin:10% 100%;
+transition:transform 1s cubic-bezier(.2,.75,.25,1);
+}
+
+.gift-lid::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+transform:translateX(-50%);
+width:38px;
+height:100%;
+background:linear-gradient(90deg,#fff0f5,#fff9fb,#f8dce6);
+}
+
+.gift-ribbon{
+position:absolute;
+z-index:6;
+left:50%;
+top:0;
+transform:translateX(-50%);
+width:38px;
+height:100%;
+background:linear-gradient(90deg,#fff0f5,#fff,#f6d9e4);
+}
+
+.gift-ribbon::before,
+.gift-ribbon::after{
+content:"♡";
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+color:#d98ba9;
+font-size:15px;
+line-height:1;
+}
+
+.gift-ribbon::before{top:5px}
+.gift-ribbon::after{bottom:5px}
+
+.gift-bow{
+position:absolute;
+z-index:8;
+left:50%;
+top:-28px;
+transform:translateX(-50%);
+width:100px;
+height:55px;
+transition:transform .65s ease,opacity .5s ease;
+}
+
+.gift-bow::before,
+.gift-bow::after{
+content:"";
+position:absolute;
+top:8px;
+width:43px;
+height:34px;
+border:9px solid #d77e9e;
+border-radius:50% 50% 10% 50%;
+background:linear-gradient(135deg,#f9c9d9,#e99ab7);
+}
+
+.gift-bow::before{
+left:5px;
+transform:rotate(25deg);
+}
+
+.gift-bow::after{
+right:5px;
+transform:scaleX(-1) rotate(25deg);
+}
+
+.gift-bow-knot{
+position:absolute;
+z-index:2;
+left:50%;
+top:20px;
+transform:translateX(-50%);
+width:19px;
+height:19px;
+border-radius:50%;
+background:#d77e9e;
+box-shadow:0 2px 5px rgba(120,60,80,.15);
+}
+
+.gift-photo{
+position:absolute;
+z-index:1;
+left:50%;
+bottom:42px;
+width:215px;
+height:280px;
+transform:translateX(-50%) translateY(100px) scale(.75);
+opacity:0;
+object-fit:cover;
+object-position:center;
+border:8px solid white;
+border-radius:5px;
+box-shadow:0 8px 25px rgba(100,60,75,.2);
+transition:
+transform 1.2s cubic-bezier(.2,.75,.25,1),
+opacity .8s ease;
+}
+
+.gift-open-button{
+margin-top:20px;
+padding:14px 27px;
+border:1px solid #d99bb2;
+border-radius:30px;
+background:linear-gradient(135deg,#d98da9,#c77d99);
+color:white;
+font:16px Georgia,serif;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(180,100,130,.15);
+transition:transform .25s ease,opacity .4s ease;
+}
+
+.gift-open-button:active{transform:scale(.96)}
+
+.gift-hint{
+margin-top:15px;
+font-size:13px;
+color:#a77b8d;
+font-style:italic;
+}
+
+.gift-note{
+width:100%;
+max-width:570px;
+margin:35px auto 0;
+padding:28px 25px;
+border:1px solid rgba(222,159,181,.7);
+border-radius:18px;
+background:rgba(255,255,255,.78);
+box-shadow:0 8px 25px rgba(160,90,120,.09);
+text-align:left;
+line-height:2;
+font-size:16px;
+opacity:0;
+visibility:hidden;
+transform:translateY(18px);
+transition:
+opacity 1s ease,
+transform 1s ease,
+visibility 1s ease;
+}
+
+.gift-note p{margin-bottom:18px}
+.gift-note p:last-child{margin-bottom:0}
+
+.gift-section.opened .gift-lid{
+transform:translateX(-50%) translateY(-115px) rotate(-16deg);
+}
+
+.gift-section.opened .gift-bow{
+transform:translateX(-50%) translateY(-100px) rotate(-20deg);
+opacity:0;
+}
+
+.gift-section.opened .gift-photo{
+z-index:4;
+opacity:1;
+transform:translateX(-50%) translateY(-115px) scale(1);
+}
+
+.gift-section.opened .gift-note{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.gift-section.opened .gift-open-button{
+opacity:.65;
+pointer-events:none;
+}
+
+.gift-section.opened .gift-hint{
+opacity:0;
+}
+
 .closing{
 max-width:800px;
 margin:35px auto;
@@ -1010,6 +1255,48 @@ width:min(100vw,650px,81dvh);
 height:auto;
 max-height:95dvh;
 min-height:0;
+}
+
+.gift-section{padding:55px 14px 70px}
+
+.gift-box-area{
+width:min(88vw,340px);
+height:280px;
+}
+
+.gift-box{
+width:220px;
+height:150px;
+bottom:25px;
+}
+
+.gift-lid{
+width:248px;
+bottom:165px;
+}
+
+.gift-photo{
+width:190px;
+height:250px;
+bottom:40px;
+}
+
+.gift-section.opened .gift-photo{
+transform:translateX(-50%) translateY(-105px) scale(1);
+}
+
+.gift-section.opened .gift-lid{
+transform:translateX(-50%) translateY(-105px) rotate(-16deg);
+}
+
+.gift-section.opened .gift-bow{
+transform:translateX(-50%) translateY(-90px) rotate(-20deg);
+}
+
+.gift-note{
+padding:22px 19px;
+font-size:15px;
+line-height:1.9;
 }
 }
 
@@ -1117,13 +1404,9 @@ aşk tohumlarından bir tanesi
 
 </defs>
 
-<!-- YUMUŞAK IŞIK HALOLARI -->
-
 <ellipse class="lotus-aura" cx="325" cy="245" rx="105" ry="95" fill="url(#lotusGlow)"/>
 <ellipse class="lotus-aura" cx="205" cy="365" rx="80" ry="75" fill="url(#lotusGlow)"/>
 <ellipse class="lotus-aura" cx="445" cy="340" rx="80" ry="75" fill="url(#lotusGlow)"/>
-
-<!-- ORTAK KÖKTEN ÇIKAN SAPLAR -->
 
 <g id="sharedStems">
 
@@ -1135,8 +1418,6 @@ d="M325 680 C300 620 275 575 250 525 C226 478 211 425 205 375"/>
 
 <path class="lotus-stem stem-right"
 d="M325 680 C350 620 378 575 402 520 C426 470 440 405 445 350"/>
-
-<!-- SAP YAPRAKLARI -->
 
 <path class="lotus-stem-leaf stem-leaf-one"
 d="M318 570 C285 555 273 525 278 500 C303 510 320 537 318 570Z"/>
@@ -1153,8 +1434,6 @@ d="M255 515 C226 500 213 475 218 453 C243 464 256 488 255 515Z"/>
 
 <g class="lotus-flower flower-left" transform="translate(205 365) scale(.78)">
 
-<!-- Arkadaki geniş taç yaprakları -->
-
 <path class="lotus-petal back petal-1"
 d="M0 12 C-65 -35 -65 -110 -25 -145 C-4 -119 8 -60 0 12Z"/>
 
@@ -1167,8 +1446,6 @@ d="M0 12 C-105 -5 -125 -70 -95 -112 C-55 -94 -20 -42 0 12Z"/>
 <path class="lotus-petal back petal-4"
 d="M0 12 C105 -5 125 -70 95 -112 C55 -94 20 -42 0 12Z"/>
 
-<!-- Orta katman -->
-
 <path class="lotus-petal middle petal-5"
 d="M0 10 C-65 -5 -82 -75 -48 -112 C-20 -88 -5 -35 0 10Z"/>
 
@@ -1177,8 +1454,6 @@ d="M0 10 C65 -5 82 -75 48 -112 C20 -88 5 -35 0 10Z"/>
 
 <path class="lotus-petal middle petal-7"
 d="M0 8 C-35 -30 -40 -90 0 -125 C40 -90 35 -30 0 8Z"/>
-
-<!-- İç katman -->
 
 <path class="lotus-petal inner petal-8"
 d="M0 8 C-32 -18 -32 -70 0 -100 C32 -70 32 -18 0 8Z"/>
@@ -1332,8 +1607,6 @@ d="M0 5 C-15 -25 -14 -60 0 -78 C14 -60 15 -25 0 5Z"/>
 <path class="front-grass" d="M370 700 Q382 681 385 665"/>
 
 </g>
-
-<!-- ORTAK KÖKÜN ZEMİNİ -->
 
 <ellipse cx="325" cy="690" rx="155" ry="12" fill="#153b29" opacity=".35"/>
 
@@ -1571,6 +1844,72 @@ Doğum günün kutlu olsun. İyi ki doğdun, iyi ki hayatımdasın sevgilim. �
 </div>
 </section>
 
+<!-- =========================
+     HEDİYE KUTUSU
+========================= -->
+
+<section class="gift-section" id="giftSection">
+
+<h2>Güzelim, sana küçük bir not…</h2>
+
+<p class="gift-subtitle">
+Senin için sakladığım küçük bir sürpriz var. Açmak için kutuya dokunman yeterli. 🤍
+</p>
+
+<div class="gift-stage">
+
+<div class="gift-box-area">
+
+<img
+class="gift-photo"
+src="Sudenur'um.jpeg.JPG"
+alt="Senin için sakladığım fotoğraf"
+>
+
+<div class="gift-box">
+
+<div class="gift-ribbon"></div>
+
+</div>
+
+<div class="gift-lid">
+
+<div class="gift-ribbon"></div>
+
+<div class="gift-bow">
+<div class="gift-bow-knot"></div>
+</div>
+
+</div>
+
+</div>
+
+<button class="gift-open-button" id="giftOpenButton" aria-expanded="false">
+Sürprizini aç 🤍
+</button>
+
+<p class="gift-hint" id="giftHint">
+Küçük kutunun içinde sana ait bir şey var...
+</p>
+
+<div class="gift-note" id="giftNote">
+
+<p>
+Bu hayatta bütün dileklerinin ve hayallerinin bir bir gerçekleşmesini o kadar çok istiyorum ki ve ben senin hayallerinin önünde bir engel değil, onlara giden yolda engelleri birlikte aşan,her anında koşulsuz yanında olan, sevincini de yükünü de paylaşan birisi olmak istiyorum bitanem.
+</p>
+
+<p>
+Benim en güzel hayalim sendin ve o hayalim gerçeğe dönüştü. Şimdi tek dileğim senin de kalbinden geçen bütün hayallerinin en güzel şekilde gerçekleşmesi. O yüzden sen istediğin dileği tut ve gerçekleşmesini beraber izleyelim…🤍🌹
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HEDİYE KUTUSUNDAN SONRA KAPANIŞ -->
+
 <section>
 <h2>Bu Hikâye Hiç Bitmesin...</h2>
 
@@ -1695,8 +2034,6 @@ ctx.fillText(digit,i*columnWidth,drops[i]*fontSize);
 
 ctx.shadowBlur=0;
 
-/* Rakamlar çok hızlı akar */
-
 drops[i]+=1.2+Math.random()*1.5;
 
 if(drops[i]*fontSize>height && Math.random()>.025){
@@ -1726,8 +2063,6 @@ let introStarted=false;
 function wait(ms){
 return new Promise(resolve=>setTimeout(resolve,ms));
 }
-
-/* MATRIX VE MÜZİK BAŞLAR */
 
 function startIntroFromButton(){
 
@@ -1791,15 +2126,11 @@ finalHeart.classList.add("show");
 
 await wait(2800);
 
-/* MATRIX BİTER, MÜZİK DURUR */
-
 clearInterval(matrixInterval);
 matrixInterval=null;
 
 matrixSong.pause();
 matrixSong.currentTime=0;
-
-/* ÖNCE SİYAH ÇİÇEK EKRANI AÇILIR */
 
 intro.style.opacity="0";
 
@@ -1828,21 +2159,13 @@ async function startFlower(){
 if(flowerStarted)return;
 flowerStarted=true;
 
-/* Tohum butonu kaybolur */
-
 flowerSeedButton.classList.add("hidden");
 
 await wait(650);
 
-/* Çiçekler büyümeye başlar */
-
 flowerScene.classList.add("growing");
 
-/* Saplar, yan bitkiler ve lotus yaprakları açılır */
-
 await wait(8500);
-
-/* Çiçek sahnesinden dokun ekranına geçiş */
 
 flowerScene.style.opacity="0";
 
@@ -1890,8 +2213,6 @@ function createCanopy(){
 
 leafCanopy.innerHTML="";
 leaves.length=0;
-
-/* Kalp tacı biraz genişletildi ve aşağı indirildi */
 
 const scaleX=205;
 const scaleY=170;
@@ -2231,6 +2552,26 @@ musicButton.textContent="Bizim şarkımızı çal 🤍🎵";
 }
 
 }
+
+/* =========================
+   HEDİYE KUTUSUNU AÇ
+========================= */
+
+const giftSection=document.getElementById("giftSection");
+const giftOpenButton=document.getElementById("giftOpenButton");
+const giftHint=document.getElementById("giftHint");
+
+giftOpenButton.addEventListener("click",()=>{
+
+giftSection.classList.add("opened");
+
+giftOpenButton.setAttribute("aria-expanded","true");
+
+giftOpenButton.textContent="Senin için 🤍";
+
+giftHint.textContent="";
+
+});
 
 /* =========================
    UÇUŞAN SEMBOLLER
