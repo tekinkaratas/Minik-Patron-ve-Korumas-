@@ -88,29 +88,29 @@ body.intro-active{overflow:hidden}
 #continueButton{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid #c7a99a;border-radius:30px;padding:13px 24px;background:rgba(255,255,255,.55);color:#886b5c;font:15px Georgia,serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s ease;white-space:nowrap}
 #continueButton.visible{pointer-events:auto}
 
-/* Hediye Sahnesi: Lotus Dallı Pembe Arka Plan + Hizalı Kalp Desenli Saten 3D Kutu */
+/* Hediye Sahnesi: Hibiskus Dallı Pembe Arka Plan + Hizalı Kalp Desenli Saten 3D Kutu */
 #giftScene{
   position:fixed;inset:0;width:100vw;height:100dvh;z-index:9600;display:none;
-  justify-content:center;align-items:center;overflow-y:auto;padding:24px 16px;
+  justify-content:center;align-items:flex-start;overflow-y:auto;padding:18px 14px 28px;
   background:
     radial-gradient(circle at 50% 24%, rgba(255,246,250,.96) 0%, rgba(246,193,218,.82) 52%, rgba(214,151,182,.95) 100%),
     linear-gradient(180deg,#e9bfd3 0%,#e5a7c5 55%,#cf97b4 100%);
   opacity:0;transition:opacity .75s ease
 }
-.lotus-backdrop{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.lotus-branch{
-  position:absolute;width:min(58vw,320px);height:auto;opacity:.95;
-  filter:drop-shadow(0 10px 20px rgba(120,45,84,.2))
+.hibiscus-backdrop{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hibiscus-branch{
+  position:absolute;width:min(62vw,340px);height:auto;opacity:.96;
+  filter:drop-shadow(0 12px 22px rgba(105,35,72,.22))
 }
-.lotus-branch.top-left{top:-8px;left:-14px;transform:rotate(-2deg)}
-.lotus-branch.bottom-right{bottom:-10px;right:-14px;transform:rotate(178deg)}
-.lotus-petal-fall{
-  position:absolute;top:-24px;border-radius:70% 10% 75% 25%;
-  background:linear-gradient(135deg,#fff2f8,#f29ec6 62%,#d76ca3);
-  box-shadow:0 0 6px rgba(255,214,233,.5);
-  animation:lotusDrift linear infinite
+.hibiscus-branch.top-left{top:-10px;left:-16px;transform:rotate(-2deg)}
+.hibiscus-branch.bottom-right{bottom:-12px;right:-16px;transform:rotate(178deg)}
+.hibiscus-petal-fall{
+  position:absolute;top:-24px;border-radius:78% 18% 82% 22%;
+  background:linear-gradient(145deg,#ff9bc6 0%,#ee5495 62%,#b72c6b 100%);
+  box-shadow:0 3px 8px rgba(135,28,74,.22);
+  animation:hibiscusDrift linear infinite
 }
-@keyframes lotusDrift{
+@keyframes hibiscusDrift{
   0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
   12%{opacity:.88}
   88%{opacity:.82}
@@ -127,7 +127,7 @@ body.intro-active{overflow:hidden}
 .gift-stage-wrap{
   position:relative;z-index:10;width:100%;max-width:520px;
   min-height:100%;display:flex;justify-content:center;align-items:center;
-  padding:20px 0 28px;
+  padding:10px 0 18px;
 }
 .gift-step{
   display:none;width:100%;flex-direction:column;align-items:center;text-align:center;
@@ -145,12 +145,12 @@ body.intro-active{overflow:hidden}
 /* Yumuşatılmış pembe cam / ince neon çerçeveli butonlar */
 .gift-pill-btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;
-  min-width:210px;padding:15px 38px;border-radius:999px;
+  min-width:200px;padding:13px 34px;border-radius:999px;
   border:1.5px solid rgba(255,245,250,.82);
   background:
     radial-gradient(circle at 50% 18%, rgba(255,255,255,.45), transparent 60%),
     linear-gradient(180deg,#e79ec2 0%,#cf77a4 52%,#b85d8c 100%);
-  color:#fff;font:italic 21px Georgia,serif;cursor:pointer;
+  color:#fff;font:italic 20px Georgia,serif;cursor:pointer;
   box-shadow:
     inset 0 2px 6px rgba(255,255,255,.48),
     inset 0 -5px 12px rgba(124,35,82,.32),
@@ -162,7 +162,23 @@ body.intro-active{overflow:hidden}
 .gift-pill-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.04)}
 .gift-arrow-btn{min-width:230px;font-style:normal;font-size:26px;padding:13px 44px}
 
-#giftStep2{justify-content:flex-end;min-height:84dvh;padding-bottom:14px}
+/* Kalp desenli buton (#giftStep5) */
+.gift-heart-btn{
+  position:relative;width:168px;height:152px;border:0;background:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 12px 22px rgba(128,36,84,.32)) drop-shadow(0 0 10px rgba(255,240,248,.45));
+  animation:heartPulse 2.2s ease-in-out infinite;
+  transition:transform .25s ease,filter .25s ease
+}
+.gift-heart-btn:hover{transform:scale(1.05)}
+.gift-heart-btn svg{width:100%;height:100%;display:block}
+.gift-heart-btn span{
+  position:relative;z-index:2;margin-left:-168px;width:168px;
+  color:#fff;font:italic 16px/1.25 Georgia,serif;text-align:center;
+  text-shadow:0 1px 6px rgba(110,20,66,.55);padding:0 18px;pointer-events:none
+}
+
+#giftStep2{justify-content:flex-end;min-height:82dvh;padding-bottom:14px}
 .gift-box-scene{
   position:relative;width:320px;height:360px;margin:0 auto 22px;
   display:flex;justify-content:center;align-items:flex-end;
@@ -193,11 +209,22 @@ body.intro-active{overflow:hidden}
   background-repeat:repeat,no-repeat;
   box-shadow:inset 0 0 16px rgba(255,255,255,.32)
 }
-/* Gerçekçi saten kurdele şeritleri */
+/* Canlı ve gerçekçi saten kurdele şeritleri */
 .heart-pattern-face::before{
-  content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);
-  background:linear-gradient(90deg,#c95d94 0%,#f095c2 22%,#fff1f7 50%,#ea83b5 78%,#b94e84 100%);
-  box-shadow:0 0 1px rgba(120,30,74,.45),inset 0 0 4px rgba(255,255,255,.65);
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:32px;transform:translateX(-50%);
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(130,22,68,.28) 0px,
+      rgba(255,248,252,.65) 5px,
+      rgba(218,62,126,.85) 11px,
+      rgba(255,244,250,.92) 16px,
+      rgba(176,34,94,.88) 23px,
+      rgba(255,235,245,.55) 28px,
+      rgba(120,18,62,.35) 32px
+    );
+  border-left:1px solid rgba(255,245,250,.72);
+  border-right:1px solid rgba(110,16,58,.45);
+  box-shadow:0 0 6px rgba(120,24,68,.35),inset 0 0 6px rgba(255,255,255,.55);
   z-index:2
 }
 .box-front{transform:translateZ(95px)}
@@ -212,9 +239,19 @@ body.intro-active{overflow:hidden}
   transition:transform .95s cubic-bezier(.22,1,.32,1);
 }
 .gift-3d-lid .heart-pattern-face::after{
-  content:"";position:absolute;left:0;right:0;top:50%;height:18px;transform:translateY(-50%);
-  background:linear-gradient(180deg,#c95d94 0%,#fff1f7 48%,#e57eb1 78%,#b94e84 100%);
-  box-shadow:0 1px 4px rgba(120,30,74,.32);z-index:3
+  content:"";position:absolute;left:0;right:0;top:50%;height:20px;transform:translateY(-50%);
+  background:
+    repeating-linear-gradient(180deg,
+      rgba(130,22,68,.28) 0px,
+      rgba(255,248,252,.72) 4px,
+      rgba(218,62,126,.88) 9px,
+      rgba(255,245,250,.94) 13px,
+      rgba(176,34,94,.88) 17px,
+      rgba(120,18,62,.35) 20px
+    );
+  border-top:1px solid rgba(255,245,250,.72);
+  border-bottom:1px solid rgba(110,16,58,.45);
+  box-shadow:0 2px 6px rgba(120,24,68,.35);z-index:3
 }
 .gift-3d-lid .box-front{height:46px;transform:translateZ(103px)}
 .gift-3d-lid .box-back{height:46px;transform:rotateY(180deg) translateZ(103px)}
@@ -222,33 +259,41 @@ body.intro-active{overflow:hidden}
 .gift-3d-lid .box-left{width:206px;height:46px;transform:rotateY(-90deg) translateZ(103px)}
 .gift-3d-lid .box-top{width:206px;height:206px;transform:rotateX(90deg) translateZ(103px)}
 
-/* Gerçekçi saten pembe fiyonk + sarkan kurdele kuyrukları */
+/* Canlı ve gerçekçi saten fiyonk + sarkan kurdele kuyrukları */
 .satin-bow{
-  position:absolute;top:-42px;left:50%;transform:translateX(-50%) translateZ(48px);
-  width:154px;height:66px;z-index:8;pointer-events:none
+  position:absolute;top:-46px;left:50%;transform:translateX(-50%) translateZ(48px);
+  width:164px;height:74px;z-index:8;pointer-events:none
 }
 .satin-bow .tail-left,.satin-bow .tail-right{
-  position:absolute;top:24px;width:44px;height:22px;border-radius:4px 16px 14px 4px;
-  background:linear-gradient(180deg,#ffedf5 0%,#ea87b8 58%,#be5389 100%);
-  box-shadow:0 5px 10px rgba(120,26,74,.28)
-}
-.satin-bow .tail-left{left:22px;transform:rotate(32deg)}
-.satin-bow .tail-right{right:22px;transform:scaleX(-1) rotate(32deg)}
-.satin-bow::before,.satin-bow::after{
-  content:"";position:absolute;top:2px;width:72px;height:42px;
-  border-radius:70% 24% 58% 68%;
+  position:absolute;top:24px;width:52px;height:26px;border-radius:3px 18px 16px 3px;
   background:
-    radial-gradient(ellipse at 36% 26%,rgba(255,255,255,.95) 0%,rgba(255,214,234,.5) 36%,transparent 65%),
-    linear-gradient(155deg,#f8b6d5 0%,#df76ab 58%,#ba4f86 100%);
-  box-shadow:inset 0 -5px 10px rgba(125,28,76,.35),0 7px 14px rgba(125,28,76,.26)
+    linear-gradient(125deg,rgba(255,255,255,.55) 0%,transparent 48%),
+    linear-gradient(180deg,#ff85bc 0%,#dc3f86 58%,#9e1c58 100%);
+  border:1px solid rgba(255,235,245,.55);
+  box-shadow:0 6px 12px rgba(110,18,62,.34),inset 0 -3px 6px rgba(90,10,48,.35)
 }
-.satin-bow::before{left:2px;transform:rotate(-15deg)}
-.satin-bow::after{right:2px;transform:scaleX(-1) rotate(-15deg)}
+.satin-bow .tail-left{left:18px;transform:rotate(34deg)}
+.satin-bow .tail-right{right:18px;transform:scaleX(-1) rotate(34deg)}
+.satin-bow::before,.satin-bow::after{
+  content:"";position:absolute;top:1px;width:78px;height:46px;
+  border-radius:74% 22% 60% 70%;
+  background:
+    radial-gradient(ellipse at 34% 24%,rgba(255,255,255,.95) 0%,rgba(255,190,224,.55) 34%,transparent 65%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0px,rgba(255,255,255,.16) 5px,transparent 5px,transparent 12px),
+    linear-gradient(155deg,#ff9bc8 0%,#e34b92 55%,#a61f60 100%);
+  border:1px solid rgba(255,240,248,.65);
+  box-shadow:inset 0 -6px 12px rgba(105,16,58,.42),0 8px 16px rgba(115,20,66,.32)
+}
+.satin-bow::before{left:1px;transform:rotate(-16deg)}
+.satin-bow::after{right:1px;transform:scaleX(-1) rotate(-16deg)}
 .satin-bow-knot{
   position:absolute;left:50%;top:11px;transform:translateX(-50%);
-  width:32px;height:30px;border-radius:10px;z-index:2;
-  background:linear-gradient(145deg,#fff0f7 0%,#ee8fc0 50%,#bd5288 100%);
-  box-shadow:inset 0 2px 4px rgba(255,255,255,.75),0 5px 11px rgba(125,30,78,.36)
+  width:36px;height:33px;border-radius:11px;z-index:2;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),transparent 55%),
+    linear-gradient(145deg,#ff8ac0 0%,#df428a 52%,#9c1b57 100%);
+  border:1px solid rgba(255,240,248,.7);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.72),0 6px 12px rgba(110,18,64,.42)
 }
 
 #giftScene.box-opened .gift-3d-lid{
@@ -276,18 +321,22 @@ body.intro-active{overflow:hidden}
 }
 #giftScene.box-opened .gift-floor-shadow{transform:scale(1.22);opacity:.95}
 
+/* Not kartı tek ekrana rahat sığacak şekilde ayarlandı */
 .gift-letter-card{
-  width:100%;max-width:455px;
-  background:linear-gradient(180deg,rgba(255,247,251,.96),rgba(255,227,240,.96));
-  border:2px solid rgba(255,255,255,.96);border-radius:22px;
-  padding:22px 22px 26px;box-shadow:0 22px 48px rgba(130,42,86,.32)
+  width:100%;max-width:460px;max-height:calc(100dvh - 44px);overflow-y:auto;
+  background:linear-gradient(180deg,rgba(255,247,251,.97),rgba(255,227,240,.97));
+  border:2px solid rgba(255,255,255,.96);border-radius:20px;
+  padding:16px 18px 20px;box-shadow:0 22px 48px rgba(130,42,86,.32)
 }
-.gift-polaroid-inline{display:inline-block;width:min(78vw,275px);background:#fff;padding:10px 10px 20px;border-radius:10px;transform:rotate(-2deg);margin-bottom:16px;box-shadow:0 12px 24px rgba(120,38,78,.2)}
-.gift-polaroid-inline img{width:100%;height:215px;object-fit:cover;border-radius:6px;display:block}
-.gift-note-heading{font-size:22px;color:#933f64;margin-bottom:12px;font-style:italic}
-.gift-note-text{font-size:15.5px;line-height:1.85;color:#5a3344;text-align:left;white-space:pre-line;margin-bottom:20px}
-.gift-neon-hearts{font-size:66px;line-height:1;color:#fff;text-shadow:0 0 8px rgba(255,133,192,.7),0 0 22px rgba(255,77,166,.45);margin-bottom:28px;animation:heartPulse 2.2s ease-in-out infinite}
-.gift-close-btn{position:fixed;top:18px;right:18px;z-index:25;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.88);background:rgba(165,68,114,.62);color:#fff;font-size:21px;cursor:pointer}
+.gift-polaroid-inline{
+  display:inline-block;width:min(72vw,238px);background:#fff;padding:8px 8px 14px;
+  border-radius:10px;transform:rotate(-1.5deg);margin-bottom:10px;
+  box-shadow:0 10px 20px rgba(120,38,78,.2)
+}
+.gift-polaroid-inline img{width:100%;height:164px;object-fit:cover;border-radius:6px;display:block}
+.gift-note-heading{font-size:19px;color:#933f64;margin-bottom:6px;font-style:italic}
+.gift-note-text{font-size:13.5px;line-height:1.58;color:#5a3344;text-align:left;white-space:pre-line;margin-bottom:14px}
+.gift-close-btn{position:fixed;top:14px;right:14px;z-index:25;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.88);background:rgba(165,68,114,.68);color:#fff;font-size:21px;cursor:pointer}
 
 #mainSite,#story{display:none}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;background:linear-gradient(135deg,#fce5ed,#fff8fa)}
@@ -313,7 +362,19 @@ h2{color:#a95778;font-size:30px;margin-bottom:28px}
 footer{padding:40px 15px;text-align:center;color:#a95778;font-style:italic}
 .floating{position:fixed;bottom:-30px;font-size:22px;pointer-events:none;animation:floatUp 7s linear forwards;z-index:10}
 @keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-@media(max-width:600px){.tree-layout{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2px;padding:12px 7px 48px}#treeMessage{font-size:clamp(10px,2.85vw,14px);line-height:1.65}.tree-visual{height:82dvh}#continueButton{bottom:12px;font-size:12px;padding:10px 16px}.tap-heart{width:110px;height:102px}.gallery,.dreams{grid-template-columns:1fr}.photo-card img{height:300px}.letter{padding:23px;font-size:16px}.gift-polaroid-popup img{height:215px}}
+@media(max-width:600px){
+  .tree-layout{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2px;padding:12px 7px 48px}
+  #treeMessage{font-size:clamp(10px,2.85vw,14px);line-height:1.65}
+  .tree-visual{height:82dvh}
+  #continueButton{bottom:12px;font-size:12px;padding:10px 16px}
+  .tap-heart{width:110px;height:102px}
+  .gallery,.dreams{grid-template-columns:1fr}
+  .photo-card img{height:300px}
+  .letter{padding:23px;font-size:16px}
+  .gift-polaroid-popup img{height:215px}
+  .gift-polaroid-inline img{height:142px}
+  .gift-note-text{font-size:12.8px;line-height:1.5}
+}
 </style>
 </head>
 <body class="intro-active">
@@ -379,49 +440,76 @@ footer{padding:40px 15px;text-align:center;color:#a95778;font-style:italic}
 </div>
 
 <div id="giftScene" role="dialog" aria-modal="true" aria-label="Sana küçük bir hediye">
-  <div class="lotus-backdrop" id="lotusBackdrop">
-    <svg class="lotus-branch top-left" viewBox="0 0 340 250">
+  <div class="hibiscus-backdrop" id="hibiscusBackdrop">
+    <svg class="hibiscus-branch top-left" viewBox="0 0 360 280">
       <defs>
-        <linearGradient id="giftBark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#58342d"/><stop offset="55%" stop-color="#7c4e43"/><stop offset="100%" stop-color="#482924"/></linearGradient>
-        <linearGradient id="giftLotusPetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4fa"/><stop offset="50%" stop-color="#f5a5cc"/><stop offset="100%" stop-color="#cf649b"/></linearGradient>
+        <linearGradient id="hibiscusBark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4d2c26"/><stop offset="55%" stop-color="#75473c"/><stop offset="100%" stop-color="#3f231e"/>
+        </linearGradient>
+        <radialGradient id="hibiscusPetalGrad" cx="50%" cy="18%" r="78%">
+          <stop offset="0%" stop-color="#ffc2dc"/><stop offset="48%" stop-color="#f36aa6"/><stop offset="100%" stop-color="#bd2968"/>
+        </radialGradient>
+        <linearGradient id="hibiscusLeafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#699f6d"/><stop offset="100%" stop-color="#2f5c39"/>
+        </linearGradient>
       </defs>
-      <path d="M-12 24 C56 38 118 76 184 134 C224 169 266 198 316 218" fill="none" stroke="url(#giftBark)" stroke-width="11" stroke-linecap="round"/>
-      <path d="M74 49 C104 34 134 29 164 34" fill="none" stroke="url(#giftBark)" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M134 94 C166 78 202 79 234 96" fill="none" stroke="url(#giftBark)" stroke-width="6" stroke-linecap="round"/>
-      <path d="M188 138 C176 172 184 202 204 226" fill="none" stroke="url(#giftBark)" stroke-width="5.5" stroke-linecap="round"/>
-      <g transform="translate(166 36) rotate(-18) scale(.78)">
-        <path d="M0 10 C-36 -8 -44 -48 -14 -70 C-2 -52 2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C36 -8 44 -48 14 -70 C2 -52 -2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C-20 -18 -20 -58 0 -84 C20 -58 20 -18 0 10Z" fill="#ffd9ec"/>
-        <ellipse cx="0" cy="-2" rx="10" ry="6" fill="#f2c15b"/>
+      <path d="M-18 18 C52 38 118 82 184 142 C228 182 276 218 332 246" fill="none" stroke="url(#hibiscusBark)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M76 54 C112 36 148 34 182 46" fill="none" stroke="url(#hibiscusBark)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M154 114 C194 94 234 98 268 120" fill="none" stroke="url(#hibiscusBark)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M214 168 C206 206 218 238 242 262" fill="none" stroke="url(#hibiscusBark)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M54 44 C26 12 4 -4 -8 10 C8 34 32 48 54 44Z" fill="url(#hibiscusLeafGrad)"/>
+      <path d="M128 88 C110 56 112 32 130 38 C144 58 144 76 128 88Z" fill="url(#hibiscusLeafGrad)"/>
+      <path d="M196 154 C228 146 254 152 246 168 C226 176 208 172 196 154Z" fill="url(#hibiscusLeafGrad)"/>
+      <g transform="translate(186 52) rotate(-14) scale(.76)">
+        <path d="M0 0 C-28 -26 -42 -62 -14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C28 -26 42 -62 14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C48 -8 72 14 54 40 C36 42 18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C32 44 12 76 -16 62 C-20 44 -12 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C-48 -8 -72 14 -54 40 C-36 42 -18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <circle cx="0" cy="0" r="10" fill="#8f174b"/>
+        <path d="M0 0 Q10 -22 24 -36" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="-36" r="4" fill="#ff5470"/><circle cx="19" cy="-32" r="2.2" fill="#ffe680"/><circle cx="28" cy="-31" r="2.2" fill="#ffe680"/>
       </g>
-      <g transform="translate(238 98) rotate(14) scale(.86)">
-        <path d="M0 10 C-40 -10 -48 -52 -16 -74 C-2 -55 2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C40 -10 48 -52 16 -74 C2 -55 -2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C-22 -20 -22 -62 0 -90 C22 -62 22 -20 0 10Z" fill="#ffe3f1"/>
-        <ellipse cx="0" cy="-2" rx="11" ry="6.5" fill="#f2c15b"/>
+      <g transform="translate(274 126) rotate(18) scale(.86)">
+        <path d="M0 0 C-28 -26 -42 -62 -14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C28 -26 42 -62 14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C48 -8 72 14 54 40 C36 42 18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C32 44 12 76 -16 62 C-20 44 -12 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C-48 -8 -72 14 -54 40 C-36 42 -18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <circle cx="0" cy="0" r="10" fill="#8f174b"/>
+        <path d="M0 0 Q10 -22 24 -36" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="-36" r="4" fill="#ff5470"/><circle cx="19" cy="-32" r="2.2" fill="#ffe680"/><circle cx="28" cy="-31" r="2.2" fill="#ffe680"/>
       </g>
-      <g transform="translate(206 224) rotate(36) scale(.66)">
-        <path d="M0 10 C-34 -8 -42 -46 -12 -66 C-2 -48 2 -22 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C34 -8 42 -46 12 -66 C2 -48 -2 -22 0 10Z" fill="#ffd6ea"/>
-        <circle cx="0" cy="-2" r="7" fill="#f2c15b"/>
+      <g transform="translate(242 258) rotate(34)">
+        <path d="M0 0 C-12 -14 -10 -32 0 -40 C10 -32 12 -14 0 0Z" fill="#f26ba6"/>
+        <path d="M-8 0 Q0 -12 8 0" fill="none" stroke="#3c7346" stroke-width="4" stroke-linecap="round"/>
       </g>
     </svg>
-    <svg class="lotus-branch bottom-right" viewBox="0 0 340 250">
-      <path d="M-12 24 C56 38 118 76 184 134 C224 169 266 198 316 218" fill="none" stroke="url(#giftBark)" stroke-width="11" stroke-linecap="round"/>
-      <path d="M74 49 C104 34 134 29 164 34" fill="none" stroke="url(#giftBark)" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M134 94 C166 78 202 79 234 96" fill="none" stroke="url(#giftBark)" stroke-width="6" stroke-linecap="round"/>
-      <g transform="translate(166 36) rotate(-18) scale(.76)">
-        <path d="M0 10 C-36 -8 -44 -48 -14 -70 C-2 -52 2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C36 -8 44 -48 14 -70 C2 -52 -2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C-20 -18 -20 -58 0 -84 C20 -58 20 -18 0 10Z" fill="#ffd9ec"/>
-        <ellipse cx="0" cy="-2" rx="10" ry="6" fill="#f2c15b"/>
+    <svg class="hibiscus-branch bottom-right" viewBox="0 0 360 280">
+      <path d="M-18 18 C52 38 118 82 184 142 C228 182 276 218 332 246" fill="none" stroke="url(#hibiscusBark)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M76 54 C112 36 148 34 182 46" fill="none" stroke="url(#hibiscusBark)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M154 114 C194 94 234 98 268 120" fill="none" stroke="url(#hibiscusBark)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M54 44 C26 12 4 -4 -8 10 C8 34 32 48 54 44Z" fill="url(#hibiscusLeafGrad)"/>
+      <path d="M128 88 C110 56 112 32 130 38 C144 58 144 76 128 88Z" fill="url(#hibiscusLeafGrad)"/>
+      <g transform="translate(186 52) rotate(-14) scale(.74)">
+        <path d="M0 0 C-28 -26 -42 -62 -14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C28 -26 42 -62 14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C48 -8 72 14 54 40 C36 42 18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C32 44 12 76 -16 62 C-20 44 -12 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C-48 -8 -72 14 -54 40 C-36 42 -18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <circle cx="0" cy="0" r="10" fill="#8f174b"/>
+        <path d="M0 0 Q10 -22 24 -36" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="-36" r="4" fill="#ff5470"/>
       </g>
-      <g transform="translate(238 98) rotate(14) scale(.84)">
-        <path d="M0 10 C-40 -10 -48 -52 -16 -74 C-2 -55 2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C40 -10 48 -52 16 -74 C2 -55 -2 -24 0 10Z" fill="url(#giftLotusPetal)"/>
-        <path d="M0 10 C-22 -20 -22 -62 0 -90 C22 -62 22 -20 0 10Z" fill="#ffe3f1"/>
-        <ellipse cx="0" cy="-2" rx="11" ry="6.5" fill="#f2c15b"/>
+      <g transform="translate(274 126) rotate(18) scale(.84)">
+        <path d="M0 0 C-28 -26 -42 -62 -14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C28 -26 42 -62 14 -76 C0 -66 0 -42 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C48 -8 72 14 54 40 C36 42 18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C32 44 12 76 -16 62 C-20 44 -12 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <path d="M0 0 C-48 -8 -72 14 -54 40 C-36 42 -18 22 0 0Z" fill="url(#hibiscusPetalGrad)"/>
+        <circle cx="0" cy="0" r="10" fill="#8f174b"/>
+        <path d="M0 0 Q10 -22 24 -36" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="-36" r="4" fill="#ff5470"/>
       </g>
     </svg>
   </div>
@@ -467,7 +555,19 @@ Benim en güzel hayalim sendin ve o hayalim gerçeğe dönüştü. Şimdi tek di
         <button class="gift-pill-btn" type="button" onclick="goGiftStep(5)">Devam et ♡</button>
       </div>
     </div>
-    <div class="gift-step" id="giftStep5"><div class="gift-neon-hearts">♡<br>♡</div><button class="gift-pill-btn" type="button" onclick="finishGiftAndScrollClosing()">Hikâyemize devam et ♡</button></div>
+    <div class="gift-step" id="giftStep5">
+      <button class="gift-heart-btn" type="button" onclick="finishGiftAndScrollClosing()" aria-label="Hikâyemize devam et">
+        <svg viewBox="0 0 100 92">
+          <defs>
+            <linearGradient id="heartBtnGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f5a7cd"/><stop offset="55%" stop-color="#d868a0"/><stop offset="100%" stop-color="#b4467e"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 86C42 79 7 53 7 29C7 12 20 4 34 6C42 7 47 13 50 21C53 13 58 7 66 6C80 4 93 12 93 29C93 53 58 79 50 86Z" fill="url(#heartBtnGrad)" stroke="#fff7fb" stroke-width="2.5"/>
+        </svg>
+        <span>Hikâyemize<br>devam et</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -547,17 +647,17 @@ document.querySelectorAll(".sudenur-photo").forEach(img=>{
 });
 
 function initGiftBackdrop(){
-  const lotus=document.getElementById("lotusBackdrop");
-  if(lotus&&lotus.querySelectorAll(".lotus-petal-fall").length===0){
-    for(let i=0;i<16;i++){
+  const hibiscus=document.getElementById("hibiscusBackdrop");
+  if(hibiscus&&hibiscus.querySelectorAll(".hibiscus-petal-fall").length===0){
+    for(let i=0;i<15;i++){
       const p=document.createElement("span");
-      p.className="lotus-petal-fall";
-      const s=10+Math.random()*10;
-      p.style.width=s+"px";p.style.height=(s*.74)+"px";
+      p.className="hibiscus-petal-fall";
+      const s=11+Math.random()*11;
+      p.style.width=s+"px";p.style.height=(s*.78)+"px";
       p.style.left=Math.random()*100+"%";
-      p.style.animationDuration=7+Math.random()*7+"s";
+      p.style.animationDuration=7.5+Math.random()*7+"s";
       p.style.animationDelay=-Math.random()*10+"s";
-      lotus.appendChild(p);
+      hibiscus.appendChild(p);
     }
   }
   const hearts=document.getElementById("neonHeartsLayer");
