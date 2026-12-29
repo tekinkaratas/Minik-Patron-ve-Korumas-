@@ -88,69 +88,197 @@ body.intro-active{overflow:hidden}
 #continueButton{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid #c7a99a;border-radius:30px;padding:13px 24px;background:rgba(255,255,255,.55);color:#886b5c;font:15px Georgia,serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s ease;white-space:nowrap}
 #continueButton.visible{pointer-events:auto}
 
+/* Hediye Sahnesi: Sakura & Neon Kalp Arka Plan + Kalp Desenli 3D Kutu */
 #giftScene{
   position:fixed;inset:0;width:100vw;height:100dvh;z-index:9600;display:none;
   justify-content:center;align-items:center;overflow-y:auto;padding:24px 16px;
   background:
-    radial-gradient(circle at 50% 18%, rgba(255,244,249,.95) 0%, rgba(255,196,223,.65) 45%, rgba(244,155,198,.85) 100%),
-    linear-gradient(180deg,#ffd8ea 0%,#ffadd2 52%,#f48cc0 100%);
-  opacity:0;transition:opacity .8s ease
+    radial-gradient(circle at 50% 24%, rgba(255,246,250,.96) 0%, rgba(246,193,218,.82) 52%, rgba(214,151,182,.95) 100%),
+    linear-gradient(180deg,#e9bfd3 0%,#e5a7c5 55%,#cf97b4 100%);
+  opacity:0;transition:opacity .75s ease
 }
-.gift-ambient-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.gift-bg-heart{position:absolute;color:rgba(255,255,255,.68);animation:giftHeartFloat linear infinite}
-@keyframes giftHeartFloat{0%{transform:translateY(105vh) scale(.85);opacity:0}15%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-15vh) scale(1.15);opacity:0}}
-
-.gift-road-world{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.gift-horizon{position:absolute;top:0;left:0;right:0;height:44%;background:linear-gradient(180deg,#ffe6f2 0%,#ffc2de 75%,rgba(255,194,222,0) 100%)}
-.gift-road{
-  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  width:150vw;height:64%;
-  background:
-    repeating-linear-gradient(to top,rgba(255,255,255,.42) 0 10px,transparent 10px 44px),
-    linear-gradient(180deg,#ffd9eb 0%,#f7b6d5 55%,#e896bf 100%);
-  clip-path:polygon(45% 0%,55% 0%,88% 100%,12% 100%);
-  box-shadow:inset 0 12px 28px rgba(176,65,118,.16);
+.sakura-backdrop{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sakura-branch{
+  position:absolute;width:250px;height:190px;opacity:.92;
+  filter:drop-shadow(0 8px 18px rgba(155,75,114,.18))
 }
-.blossom-tree{position:absolute;bottom:var(--b,0%);transform:translateX(-50%) scale(var(--s,1));transform-origin:bottom center;display:flex;flex-direction:column;align-items:center}
-.blossom-tree.left{left:var(--x,18%)}.blossom-tree.right{left:var(--x,82%)}
-.blossom-crown{width:104px;height:76px;border-radius:55% 45% 48% 52% / 62% 58% 42% 38%;background:radial-gradient(circle at 35% 30%,#fff0f7 0%,#ff9ec9 55%,#e55d9c 100%);box-shadow:0 12px 24px rgba(168,42,102,.22);position:relative}
-.blossom-crown::after{content:"✿  ❀  ✿";position:absolute;inset:12px 8px 0;font-size:13px;color:rgba(255,255,255,.78);letter-spacing:4px;text-align:center}
-.blossom-trunk{width:14px;height:48px;margin-top:-10px;border-radius:5px;background:linear-gradient(90deg,#7a493a,#522c22)}
+.sakura-branch.top-left{top:-18px;left:-24px;transform:rotate(-4deg)}
+.sakura-branch.bottom-right{bottom:-20px;right:-26px;transform:rotate(174deg)}
+.sakura-petal-fall{
+  position:absolute;top:-24px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff0f6,#f69dc6);
+  box-shadow:0 0 8px rgba(255,214,233,.7);
+  animation:sakuraDrift linear infinite
+}
+@keyframes sakuraDrift{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  12%{opacity:.92}
+  88%{opacity:.85}
+  100%{transform:translate3d(-75px,106dvh,0) rotate(340deg);opacity:0}
+}
+.neon-hearts-layer{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.neon-heart-outline{
+  position:absolute;fill:none;stroke:#fff7fb;stroke-width:2.4;
+  filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(255,130,192,.85));
+  animation:neonFloat 4.2s ease-in-out infinite
+}
+@keyframes neonFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.06)}}
 
-.gift-stage-wrap{position:relative;z-index:10;width:100%;max-width:520px;min-height:100%;display:flex;justify-content:center;align-items:flex-end;padding-bottom:clamp(14px,4vh,36px)}
-.gift-step{display:none;width:100%;flex-direction:column;align-items:center;text-align:center;animation:giftStepIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+.gift-stage-wrap{
+  position:relative;z-index:10;width:100%;max-width:520px;
+  min-height:100%;display:flex;justify-content:center;align-items:center;
+  padding:20px 0 28px;
+}
+.gift-step{
+  display:none;width:100%;flex-direction:column;align-items:center;text-align:center;
+  animation:giftStepIn .55s cubic-bezier(.2,.8,.2,1) forwards
+}
 .gift-step.active{display:flex}
-@keyframes giftStepIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes giftStepIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-#giftStep1{margin-bottom:24px}
-.gift-welcome-title{font-size:clamp(26px,6vw,38px);font-weight:normal;color:#7d2e53;line-height:1.3;margin-bottom:18px;text-shadow:0 2px 14px rgba(255,255,255,.85)}
-.gift-pill-btn{display:inline-flex;align-items:center;justify-content:center;min-width:136px;padding:13px 30px;border-radius:999px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,185,218,.95),rgba(229,112,168,.95));color:#fff;font:17px Georgia,serif;cursor:pointer;box-shadow:0 12px 26px rgba(158,48,101,.32)}
+.gift-welcome-title{
+  font-size:clamp(34px,7.5vw,50px);font-style:italic;font-weight:normal;
+  color:#5c203b;line-height:1.25;margin-bottom:34px;
+  text-shadow:0 2px 18px rgba(255,255,255,.85),0 0 12px rgba(255,176,214,.6)
+}
 
-.gift-box-scene{position:relative;width:240px;height:260px;margin:0 auto 14px;display:flex;justify-content:center;align-items:flex-end;perspective:950px}
-.gift-glow{position:absolute;bottom:14px;width:250px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(255,130,190,.42) 55%,transparent 75%);filter:blur(10px);transition:opacity .7s ease,transform .7s ease}
-.gift-3d-box{position:relative;width:154px;height:122px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-26deg);transition:transform .65s ease;cursor:pointer;z-index:4}
-.gift-3d-box:hover{transform:rotateX(-16deg) rotateY(-18deg) translateY(-4px)}
-.box-face{position:absolute;inset:0;border:1px solid rgba(255,255,255,.35);background:linear-gradient(145deg,#ff7bb5,#e84c92)}
-.box-face::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:linear-gradient(180deg,#fff3c4,#ffd369)}
-.box-front{transform:translateZ(77px)}.box-back{transform:rotateY(180deg) translateZ(77px);background:#b32c6a}.box-right{width:154px;transform:rotateY(90deg) translateZ(77px);background:#d83f84}.box-left{width:154px;transform:rotateY(-90deg) translateZ(77px);background:#c73577}.box-bottom{height:154px;transform:rotateX(-90deg) translateZ(45px);background:#8e1f52}
+/* Görsellerdeki parlak pembe cam / neon çerçeveli butonlar */
+.gift-pill-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:210px;padding:15px 38px;border-radius:999px;
+  border:2px solid rgba(255,245,250,.96);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,.62), transparent 58%),
+    linear-gradient(180deg,#e99ec2 0%,#cf77a4 52%,#b85d8c 100%);
+  color:#fff;font:italic 21px Georgia,serif;cursor:pointer;
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,.72),
+    inset 0 -6px 14px rgba(124,35,82,.35),
+    0 0 16px rgba(255,240,248,.75),
+    0 12px 26px rgba(128,36,84,.34);
+  text-shadow:0 1px 8px rgba(120,25,74,.45);
+  transition:transform .25s ease,filter .25s ease
+}
+.gift-pill-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.05)}
+.gift-arrow-btn{min-width:230px;font-style:normal;font-size:26px;padding:13px 44px}
 
-.gift-3d-lid{position:absolute;top:-18px;left:-6px;width:166px;height:36px;transform-style:preserve-3d;transform-origin:top center;transition:transform .85s cubic-bezier(.22,1,.36,1)}
-.gift-3d-lid .box-front{height:36px;transform:translateZ(83px)}.gift-3d-lid .box-back{height:36px;transform:rotateY(180deg) translateZ(83px)}.gift-3d-lid .box-right{width:166px;height:36px;transform:rotateY(90deg) translateZ(83px)}.gift-3d-lid .box-left{width:166px;height:36px;transform:rotateY(-90deg) translateZ(83px)}.gift-3d-lid .box-top{width:166px;height:166px;transform:rotateX(90deg) translateZ(83px);background:linear-gradient(135deg,#ff98c7,#f25ea2)}
-.gift-bow-3d{position:absolute;top:-22px;left:50%;transform:translateX(-50%) translateZ(40px);font-size:32px;line-height:1;filter:drop-shadow(0 4px 8px rgba(120,20,65,.35))}
-#giftScene.box-opened .gift-3d-lid{transform:rotateX(122deg) translateY(-16px) translateZ(20px)}
+/* Kutu Sahnesi: aşağı konumlandırılmış kalp desenli 3D kutu */
+#giftStep2{justify-content:flex-end;min-height:84dvh;padding-bottom:14px}
+.gift-box-scene{
+  position:relative;width:320px;height:360px;margin:0 auto 22px;
+  display:flex;justify-content:center;align-items:flex-end;
+  perspective:1050px;
+}
+.gift-floor-shadow{
+  position:absolute;bottom:6px;width:270px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,rgba(128,45,86,.42) 0%,rgba(255,204,228,.55) 55%,transparent 78%);
+  filter:blur(8px);transition:transform .7s ease,opacity .7s ease
+}
+.gift-3d-box{
+  position:relative;width:190px;height:152px;
+  transform-style:preserve-3d;
+  transform:rotateX(-16deg) rotateY(-24deg);
+  transition:transform .65s ease;
+  cursor:pointer;z-index:4;
+}
+.gift-3d-box:hover{transform:rotateX(-14deg) rotateY(-18deg) translateY(-4px)}
 
-.gift-polaroid-popup{position:absolute;bottom:58px;left:50%;transform:translate(-50%,32px) scale(.55) rotate(-3deg);width:196px;background:#fff;padding:10px 10px 14px;border-radius:10px;opacity:0;z-index:8;pointer-events:none;box-shadow:0 22px 44px rgba(96,24,60,.36);transition:transform .95s cubic-bezier(.18,.88,.25,1),opacity .75s ease;cursor:pointer}
-.gift-polaroid-popup img,.gift-polaroid-inline img{width:100%;height:142px;object-fit:cover;border-radius:6px;display:block;background:#ffe3f0}
-.gift-popup-note{margin-top:8px;font-size:12.5px;line-height:1.45;color:#6e324d;text-align:center}
-#giftScene.box-opened .gift-polaroid-popup{opacity:1;pointer-events:auto;transform:translate(-50%,-122px) scale(1.04) rotate(-2deg)}
-#giftScene.box-opened .gift-glow{opacity:1;transform:scale(1.25)}
+.heart-pattern-face{
+  position:absolute;inset:0;border:1px solid rgba(255,240,247,.65);
+  background-color:#f49ac2;
+  background-image:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,.92) 0 4.5px, transparent 5px),
+    radial-gradient(circle at 65% 35%, rgba(255,255,255,.92) 0 4.5px, transparent 5px),
+    conic-gradient(from -45deg at 50% 68%, rgba(255,255,255,.92) 90deg, transparent 0),
+    linear-gradient(155deg, rgba(255,222,237,.45), rgba(214,104,158,.38));
+  background-size:44px 44px,44px 44px,44px 44px,100% 100%;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.35)
+}
+/* Kurdele şeritleri */
+.heart-pattern-face::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#e984b4 0%,#ffd8ea 48%,#e374aa 100%);
+  box-shadow:0 0 8px rgba(255,214,233,.45);z-index:1
+}
+.box-front{transform:translateZ(95px)}
+.box-back{transform:rotateY(180deg) translateZ(95px);filter:brightness(.82)}
+.box-right{width:190px;transform:rotateY(90deg) translateZ(95px);filter:brightness(.92)}
+.box-left{width:190px;transform:rotateY(-90deg) translateZ(95px);filter:brightness(.88)}
+.box-bottom{height:190px;transform:rotateX(-90deg) translateZ(57px);background:#b55282}
 
-.gift-letter-card{width:100%;max-width:440px;margin-bottom:12px;background:linear-gradient(180deg,#fff5f9,#ffe5f0);border:1.5px solid rgba(255,255,255,.95);border-radius:20px;padding:22px 22px 26px;box-shadow:0 20px 45px rgba(145,58,99,.28)}
-.gift-polaroid-inline{display:inline-block;width:176px;background:#fff;padding:8px 8px 18px;border-radius:8px;transform:rotate(-2deg);margin-bottom:16px}
-.gift-note-heading{font-size:21px;color:#9b4d70;margin-bottom:12px;font-style:italic}
+.gift-3d-lid{
+  position:absolute;top:-22px;left:-8px;width:206px;height:46px;
+  transform-style:preserve-3d;transform-origin:back center;
+  transition:transform .95s cubic-bezier(.22,1,.32,1);
+}
+.gift-3d-lid .heart-pattern-face::after{
+  content:"";position:absolute;left:0;right:0;top:50%;height:14px;transform:translateY(-50%);
+  background:linear-gradient(180deg,#ffe4f1 0%,#f59ac5 55%,#d96aa2 100%)
+}
+.gift-3d-lid .box-front{height:46px;transform:translateZ(103px)}
+.gift-3d-lid .box-back{height:46px;transform:rotateY(180deg) translateZ(103px)}
+.gift-3d-lid .box-right{width:206px;height:46px;transform:rotateY(90deg) translateZ(103px)}
+.gift-3d-lid .box-left{width:206px;height:46px;transform:rotateY(-90deg) translateZ(103px)}
+.gift-3d-lid .box-top{width:206px;height:206px;transform:rotateX(90deg) translateZ(103px)}
+
+/* Saten pembe fiyonk */
+.satin-bow{
+  position:absolute;top:-34px;left:50%;transform:translateX(-50%) translateZ(48px);
+  width:132px;height:52px;z-index:8;pointer-events:none
+}
+.satin-bow::before,.satin-bow::after{
+  content:"";position:absolute;top:4px;width:62px;height:38px;
+  border-radius:65% 25% 55% 65%;
+  background:radial-gradient(circle at 35% 30%,#fff4f9 0%,#f9a6cc 52%,#dc72a7 100%);
+  box-shadow:0 6px 14px rgba(135,34,84,.28)
+}
+.satin-bow::before{left:2px;transform:rotate(-16deg)}
+.satin-bow::after{right:2px;transform:scaleX(-1) rotate(-16deg)}
+.satin-bow-knot{
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);
+  width:28px;height:26px;border-radius:9px;
+  background:linear-gradient(145deg,#ffd6e9,#e87fb2);
+  box-shadow:0 4px 10px rgba(125,30,78,.35)
+}
+
+#giftScene.box-opened .gift-3d-lid{
+  transform:rotateX(124deg) translateY(-28px) translateZ(26px)
+}
+
+/* Kutudan çıkan BÜYÜK Polaroid fotoğraf */
+.gift-polaroid-popup{
+  position:absolute;bottom:76px;left:50%;
+  transform:translate(-50%,36px) scale(.55) rotate(-3deg);
+  width:min(88vw,316px);background:#fff;padding:12px 12px 18px;border-radius:12px;
+  opacity:0;z-index:12;pointer-events:none;
+  box-shadow:0 26px 56px rgba(88,20,56,.42),0 0 24px rgba(255,235,245,.8);
+  transition:transform 1s cubic-bezier(.18,.88,.25,1),opacity .75s ease;
+  cursor:pointer;
+}
+.gift-polaroid-popup img{
+  width:100%;height:245px;object-fit:cover;border-radius:7px;display:block;background:#ffe4f0;
+}
+.gift-popup-note{
+  margin-top:11px;font-size:15px;line-height:1.45;color:#662542;text-align:center;font-style:italic;
+}
+#giftScene.box-opened .gift-polaroid-popup{
+  opacity:1;pointer-events:auto;
+  transform:translate(-50%,-152px) scale(1.06) rotate(-2deg);
+}
+#giftScene.box-opened .gift-floor-shadow{transform:scale(1.22);opacity:.95}
+
+.gift-letter-card{
+  width:100%;max-width:455px;
+  background:linear-gradient(180deg,rgba(255,247,251,.96),rgba(255,227,240,.96));
+  border:2px solid rgba(255,255,255,.96);border-radius:22px;
+  padding:22px 22px 26px;box-shadow:0 22px 48px rgba(130,42,86,.32)
+}
+.gift-polaroid-inline{display:inline-block;width:min(78vw,275px);background:#fff;padding:10px 10px 20px;border-radius:10px;transform:rotate(-2deg);margin-bottom:16px;box-shadow:0 12px 24px rgba(120,38,78,.2)}
+.gift-polaroid-inline img{width:100%;height:215px;object-fit:cover;border-radius:6px;display:block}
+.gift-note-heading{font-size:22px;color:#933f64;margin-bottom:12px;font-style:italic}
 .gift-note-text{font-size:15.5px;line-height:1.85;color:#5a3344;text-align:left;white-space:pre-line;margin-bottom:20px}
 .gift-neon-hearts{font-size:66px;line-height:1;color:#fff;text-shadow:0 0 12px #ff85c0,0 0 28px #ff4da6,0 0 55px rgba(255,77,166,.75);margin-bottom:28px;animation:heartPulse 2.2s ease-in-out infinite}
-.gift-close-btn{position:fixed;top:18px;right:18px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(155,77,112,.55);color:#fff;font-size:20px;cursor:pointer}
+.gift-close-btn{position:fixed;top:18px;right:18px;z-index:25;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.92);background:rgba(165,68,114,.62);color:#fff;font-size:21px;cursor:pointer}
 
 #mainSite,#story{display:none}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;background:linear-gradient(135deg,#fce5ed,#fff8fa)}
@@ -176,7 +304,7 @@ h2{color:#a95778;font-size:30px;margin-bottom:28px}
 footer{padding:40px 15px;text-align:center;color:#a95778;font-style:italic}
 .floating{position:fixed;bottom:-30px;font-size:22px;pointer-events:none;animation:floatUp 7s linear forwards;z-index:10}
 @keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-@media(max-width:600px){.tree-layout{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2px;padding:12px 7px 48px}#treeMessage{font-size:clamp(10px,2.85vw,14px);line-height:1.65}.tree-visual{height:82dvh}#continueButton{bottom:12px;font-size:12px;padding:10px 16px}.tap-heart{width:110px;height:102px}.gallery,.dreams{grid-template-columns:1fr}.photo-card img{height:300px}.letter{padding:23px;font-size:16px}}
+@media(max-width:600px){.tree-layout{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2px;padding:12px 7px 48px}#treeMessage{font-size:clamp(10px,2.85vw,14px);line-height:1.65}.tree-visual{height:82dvh}#continueButton{bottom:12px;font-size:12px;padding:10px 16px}.tap-heart{width:110px;height:102px}.gallery,.dreams{grid-template-columns:1fr}.photo-card img{height:300px}.letter{padding:23px;font-size:16px}.gift-polaroid-popup img{height:215px}}
 </style>
 </head>
 <body class="intro-active">
@@ -242,39 +370,46 @@ footer{padding:40px 15px;text-align:center;color:#a95778;font-style:italic}
 </div>
 
 <div id="giftScene" role="dialog" aria-modal="true" aria-label="Sana küçük bir hediye">
-  <div class="gift-road-world">
-    <div class="gift-horizon"></div>
-    <div class="gift-road"></div>
-    <div id="giftBlossomTrees"></div>
+  <div class="sakura-backdrop" id="sakuraBackdrop">
+    <svg class="sakura-branch top-left" viewBox="0 0 260 200">
+      <path d="M-10 35 Q85 52 165 112 M92 52 Q128 24 155 12 M122 76 Q178 65 215 74" fill="none" stroke="#6f4352" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#ffc6e0"><circle cx="156" cy="14" r="15"/><circle cx="176" cy="24" r="13"/><circle cx="212" cy="72" r="16"/><circle cx="192" cy="92" r="13"/><circle cx="145" cy="98" r="14"/><circle cx="72" cy="54" r="15"/><circle cx="42" cy="68" r="12"/></g>
+      <g fill="#fff2f8"><circle cx="156" cy="14" r="6"/><circle cx="212" cy="72" r="6"/><circle cx="72" cy="54" r="6"/></g>
+    </svg>
+    <svg class="sakura-branch bottom-right" viewBox="0 0 260 200">
+      <path d="M-10 35 Q85 52 165 112 M92 52 Q128 24 155 12 M122 76 Q178 65 215 74" fill="none" stroke="#6f4352" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#ffc6e0"><circle cx="156" cy="14" r="15"/><circle cx="176" cy="24" r="13"/><circle cx="212" cy="72" r="16"/><circle cx="192" cy="92" r="13"/><circle cx="145" cy="98" r="14"/><circle cx="72" cy="54" r="15"/></g>
+      <g fill="#fff2f8"><circle cx="156" cy="14" r="6"/><circle cx="212" cy="72" r="6"/></g>
+    </svg>
   </div>
-  <div class="gift-ambient-hearts" id="giftAmbientHearts"></div>
+  <div class="neon-hearts-layer" id="neonHeartsLayer"></div>
   <button class="gift-close-btn" type="button" onclick="closeGiftScene()" aria-label="Sahneyi kapat">×</button>
   <div class="gift-stage-wrap">
     <div class="gift-step active" id="giftStep1">
       <h2 class="gift-welcome-title">Sana küçük bir not,<br>bitanem ♡</h2>
-      <button class="gift-pill-btn" type="button" onclick="goGiftStep(2)">Yola devam et &gt;</button>
+      <button class="gift-pill-btn gift-arrow-btn" type="button" onclick="goGiftStep(2)" aria-label="Devam et">&gt;</button>
     </div>
     <div class="gift-step" id="giftStep2">
       <div class="gift-box-scene" id="giftBoxScene">
-        <div class="gift-glow"></div>
+        <div class="gift-floor-shadow"></div>
         <div class="gift-polaroid-popup" onclick="goGiftStep(4)">
           <img class="sudenur-photo" src="Sudenurum.jpeg.JPG" alt="Sudenur'um">
           <div class="gift-popup-note">Bütün dileklerin gerçekleşsin bitanem ♡ (Notu aç)</div>
         </div>
         <div class="gift-3d-box" id="giftBox3d" onclick="openGiftBox()">
           <div class="gift-3d-lid">
-            <div class="gift-bow-3d">🎀</div>
-            <div class="box-face box-front"></div>
-            <div class="box-face box-back"></div>
-            <div class="box-face box-right"></div>
-            <div class="box-face box-left"></div>
-            <div class="box-face box-top"></div>
+            <div class="satin-bow"><div class="satin-bow-knot"></div></div>
+            <div class="heart-pattern-face box-front"></div>
+            <div class="heart-pattern-face box-back"></div>
+            <div class="heart-pattern-face box-right"></div>
+            <div class="heart-pattern-face box-left"></div>
+            <div class="heart-pattern-face box-top"></div>
           </div>
-          <div class="box-face box-front"></div>
-          <div class="box-face box-back"></div>
-          <div class="box-face box-right"></div>
-          <div class="box-face box-left"></div>
-          <div class="box-face box-bottom"></div>
+          <div class="heart-pattern-face box-front"></div>
+          <div class="heart-pattern-face box-back"></div>
+          <div class="heart-pattern-face box-right"></div>
+          <div class="heart-pattern-face box-left"></div>
+          <div class="heart-pattern-face box-bottom"></div>
         </div>
       </div>
       <button class="gift-pill-btn" id="openBoxButton" type="button" onclick="openGiftBox()">Kutuyu aç ♡</button>
@@ -345,16 +480,7 @@ matrixSong.load();
 ourSong.load();
 let introStarted=false,flowerStarted=false,treeStarted=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function startIntroFromButton(){
-  if(introStarted)return;
-  introStarted=true;
-  startIntroButton.classList.add("hidden");
-  ourSong.load();
-  matrixSong.play()?.catch(()=>{});
-  drawMatrix();
-  matrixInterval=setInterval(drawMatrix,16);
-  playIntro();
-}
+function startIntroFromButton(){if(introStarted)return;introStarted=true;startIntroButton.classList.add("hidden");ourSong.load();matrixSong.play()?.catch(()=>{});drawMatrix();matrixInterval=setInterval(drawMatrix,16);playIntro()}
 startIntroButton.addEventListener("click",startIntroFromButton);
 async function showText(t,d){introText.classList.remove("show");await wait(650);introText.textContent=t;await wait(100);introText.classList.add("show");await wait(d);introText.classList.remove("show");await wait(650)}
 async function playIntro(){await wait(700);for(const [t,d] of [["3",850],["2",850],["1",850],["HAPPY",1250],["BIRTHDAY",1450],["MY LOVE",2200]])await showText(t,d);finalHeart.classList.add("show");await wait(2800);clearInterval(matrixInterval);matrixSong.pause();matrixSong.currentTime=0;intro.style.opacity="0";await wait(1100);intro.style.display="none";flowerScene.style.display="flex";requestAnimationFrame(()=>flowerScene.classList.add("visible"))}
@@ -377,34 +503,46 @@ document.querySelectorAll(".sudenur-photo").forEach(img=>{
   });
 });
 
-function initBlossomTrees(){
-  const wrap=document.getElementById("giftBlossomTrees");
-  if(!wrap||wrap.childElementCount)return;
-  const count=6;
-  for(let i=0;i<count;i++){
-    const t=i/(count-1);
-    const scale=(1.05-t*0.68).toFixed(2);
-    const bottom=(3+t*42).toFixed(1)+"%";
-    const leftX=(12+t*28).toFixed(1)+"%";
-    const rightX=(88-t*28).toFixed(1)+"%";
-    for(const [side,x] of [["left",leftX],["right",rightX]]){
-      const tree=document.createElement("div");
-      tree.className=`blossom-tree ${side}`;
-      tree.style.setProperty("--s",scale);
-      tree.style.setProperty("--b",bottom);
-      tree.style.setProperty("--x",x);
-      tree.style.zIndex=String(15-i);
-      tree.innerHTML=`<div class="blossom-crown"></div><div class="blossom-trunk"></div>`;
-      wrap.appendChild(tree);
+function initGiftBackdrop(){
+  const sakura=document.getElementById("sakuraBackdrop");
+  if(sakura&&sakura.querySelectorAll(".sakura-petal-fall").length===0){
+    for(let i=0;i<16;i++){
+      const p=document.createElement("span");
+      p.className="sakura-petal-fall";
+      const s=10+Math.random()*10;
+      p.style.width=s+"px";p.style.height=(s*.72)+"px";
+      p.style.left=Math.random()*100+"%";
+      p.style.animationDuration=7+Math.random()*7+"s";
+      p.style.animationDelay=-Math.random()*10+"s";
+      sakura.appendChild(p);
+    }
+  }
+  const hearts=document.getElementById("neonHeartsLayer");
+  if(hearts&&hearts.childElementCount===0){
+    const coords=[
+      {x:"78%",y:"14%",s:48,d:"0s"},
+      {x:"86%",y:"24%",s:30,d:".9s"},
+      {x:"82%",y:"34%",s:38,d:"1.7s"},
+      {x:"12%",y:"22%",s:44,d:".4s"}
+    ];
+    for(const c of coords){
+      const svg=document.createElementNS(svgNS,"svg");
+      svg.setAttribute("viewBox","0 0 100 90");
+      svg.setAttribute("class","neon-heart-outline");
+      svg.style.left=c.x;svg.style.top=c.y;svg.style.width=c.s+"px";svg.style.height=c.s+"px";
+      svg.style.animationDelay=c.d;
+      const path=document.createElementNS(svgNS,"path");
+      path.setAttribute("d","M50 84C43 77 8 52 8 29C8 13 20 5 34 7C42 8 47 14 50 22C53 14 59 8 67 7C81 5 92 14 92 29C92 52 57 77 50 84Z");
+      svg.appendChild(path);
+      hearts.appendChild(svg);
     }
   }
 }
 
 const giftScene=document.getElementById("giftScene");let giftBoxOpenTimer=null;
-function initGiftAmbientHearts(){const c=document.getElementById("giftAmbientHearts");if(c.childElementCount)return;const g=["♡","✿","❀","♡","✦"];for(let i=0;i<16;i++){const e=document.createElement("span");e.className="gift-bg-heart";e.textContent=g[i%g.length];e.style.left=Math.random()*100+"%";e.style.fontSize=14+Math.random()*16+"px";e.style.animationDuration=8+Math.random()*8+"s";e.style.animationDelay=-Math.random()*10+"s";c.appendChild(e)}}
 function goGiftStep(n){document.querySelectorAll(".gift-step").forEach(s=>s.classList.remove("active"));document.getElementById("giftStep"+n)?.classList.add("active")}
-function openGiftScene(){initBlossomTrees();initGiftAmbientHearts();clearTimeout(giftBoxOpenTimer);giftScene.classList.remove("box-opened");document.getElementById("openBoxButton").style.display="inline-flex";goGiftStep(1);giftScene.style.display="flex";document.body.style.overflow="hidden";requestAnimationFrame(()=>giftScene.classList.add("visible"))}
-function openGiftBox(){if(giftScene.classList.contains("box-opened"))return;document.getElementById("openBoxButton").style.display="none";giftScene.classList.add("box-opened");giftBoxOpenTimer=setTimeout(()=>goGiftStep(4),2600)}
+function openGiftScene(){initGiftBackdrop();clearTimeout(giftBoxOpenTimer);giftScene.classList.remove("box-opened");document.getElementById("openBoxButton").style.display="inline-flex";goGiftStep(1);giftScene.style.display="flex";document.body.style.overflow="hidden";requestAnimationFrame(()=>giftScene.classList.add("visible"))}
+function openGiftBox(){if(giftScene.classList.contains("box-opened"))return;document.getElementById("openBoxButton").style.display="none";giftScene.classList.add("box-opened");giftBoxOpenTimer=setTimeout(()=>goGiftStep(4),3200)}
 function closeGiftScene(){clearTimeout(giftBoxOpenTimer);giftScene.classList.remove("visible");document.body.style.overflow="";setTimeout(()=>{if(!giftScene.classList.contains("visible"))giftScene.style.display="none"},500)}
 function finishGiftAndScrollClosing(){closeGiftScene();setTimeout(()=>document.getElementById("closingSection")?.scrollIntoView({behavior:"smooth"}),320)}
 function startStory(){document.getElementById("story").style.display="block";document.getElementById("story").scrollIntoView({behavior:"smooth"})}
